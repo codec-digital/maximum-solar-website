@@ -37,7 +37,7 @@
 				<div class="h-auto w-full overflow-hidden">
 					<enhanced:img
 						alt="Coal River Valley"
-						src="$lib/assets/images/mission.jpg"
+						src="$lib/assets/images/mission.web.jpg"
 						class="block w-full object-contain object-center"
 						loading="lazy"
 					/>

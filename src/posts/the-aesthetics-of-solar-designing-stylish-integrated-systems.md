@@ -11,7 +11,7 @@ tags:
 categories:
 
 author: "Maximum Solar Team"
-image: "/images/blog/image-12.jpg"
+image: "/images/blog/image-12.web.jpg"
 imageAlt: "Solar panels integrated into a modern building design."
 ---
 

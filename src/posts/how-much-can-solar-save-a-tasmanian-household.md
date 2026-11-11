@@ -9,7 +9,7 @@ draft: false
 tags:
 categories:
 author: "Maximum Solar Team"
-image: "/images/blog/how-much-can-solar-really-save.jpg"
+image: "/images/blog/how-much-can-solar-really-save.web.jpg"
 imageAlt: "View over a Tasmanian city with a hill in the background"
 ---
 

@@ -13,7 +13,7 @@ tags:
 categories:
   - Commercial
 author: "Maximum Solar Team"
-image: "/images/blog/commercial-solar-cost-savings-tasmania.jpg"
+image: "/images/blog/commercial-solar-cost-savings-tasmania.web.jpg"
 imageAlt: "Rows of solar panels on a commercial rooftop installation"
 metaTitle: "The Real Cost of Commercial Solar in Tasmania | Maximum Solar"
 ---

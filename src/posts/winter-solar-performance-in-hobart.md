@@ -9,7 +9,7 @@ draft: false
 tags:
 categories:
 author: "Maximum Solar Team"
-image: "/images/blog/winter-solar-performance.jpg"
+image: "/images/blog/winter-solar-performance.web.jpg"
 imageAlt: "Solar panels on a Hobart home in winter conditions"
 ---
 

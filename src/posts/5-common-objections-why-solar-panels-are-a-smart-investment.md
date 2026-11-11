@@ -11,7 +11,7 @@ tags:
 categories:
 
 author: "Maximum Solar Team"
-image: "/images/blog/image-28.jpg"
+image: "/images/blog/image-28.web.jpg"
 imageAlt: "A person looking at a solar panel."
 ---
 

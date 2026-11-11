@@ -152,14 +152,6 @@
 	type="WebPage"
 />
 
-<svelte:head>
-	<title>Solar Maintenance Plans - Maximum Solar Tasmania</title>
-	<meta
-		name="description"
-		content="Keep your solar system performing at its best with Maximum Solar's professional maintenance plans. Tailored for Tasmanian conditions with hassle-free, expert care."
-	/>
-</svelte:head>
-
 <!-- Hero Section -->
 <section class="relative flex w-full flex-col items-center justify-center pt-60 pb-24">
 	<enhanced:img

@@ -11,7 +11,7 @@ tags:
 categories:
 
 author: "Maximum Solar Team"
-image: "/images/blog/image-7.jpg"
+image: "/images/blog/image-7.web.jpg"
 imageAlt: "A house with solar panels on the roof."
 ---
 

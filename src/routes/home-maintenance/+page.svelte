@@ -200,14 +200,6 @@
 	type="WebPage"
 />
 
-<svelte:head>
-	<title>Maintenance Division - Tasmania's Trusted Experts | Maximum Solar</title>
-	<meta
-		name="description"
-		content="Maximum Solar's Maintenance Division offers comprehensive roofing, electrical, and renewable maintenance services across Tasmania. Quality, reliability, and peace of mind guaranteed."
-	/>
-</svelte:head>
-
 <!-- Hero Section -->
 <section class="relative overflow-hidden bg-black pt-14">
 	<div class="absolute inset-0 z-0">
