@@ -341,8 +341,8 @@
 				{label} <ArrowRight class="{variant === 'gold' ? 'size-5' : 'ml-2 inline h-5 w-5'}" />
 			</span>
 		</Drawer.Trigger>
-		<Drawer.Content class="dark flex h-[80vh] flex-col bg-ink-900">
-			<div class="h-full overflow-auto">
+		<Drawer.Content class="dark flex h-[85dvh] flex-col bg-ink-900">
+			<div class="h-full overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">
 				<Drawer.Header class="text-center">
 					<h2 class="font-heading text-3xl font-semibold tracking-tight text-white">
 						Switch to solar at no upfront cost
