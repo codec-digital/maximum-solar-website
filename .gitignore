@@ -24,3 +24,6 @@ vite.config.ts.timestamp-*
 
 # Raw video masters (web encodes live in static/videos)
 /video-originals
+
+# Generated at build time by scripts/optimise-blog-images.mjs
+/static/images/blog/opt

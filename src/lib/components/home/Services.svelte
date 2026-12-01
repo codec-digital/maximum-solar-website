@@ -51,14 +51,14 @@
 			>
 				{#if card.img === 'res'}
 					<enhanced:img
-						src="/src/lib/assets/images/residential-solar-2.jpg"
-						alt="Solar panels on a Tasmanian home"
+						src="/src/lib/assets/images/residential-solar-1.jpg"
+						alt="Solar panels on a lakeside Tasmanian home"
 						class="ds-zoom absolute inset-0 h-full w-full object-cover"
 					/>
 				{:else}
 					<enhanced:img
-						src="/src/lib/assets/images/commercial-solar-2.jpg"
-						alt="Commercial rooftop solar installation"
+						src="/src/lib/assets/images/commercial-solar.jpg"
+						alt="Installer checking a commercial rooftop solar system"
 						class="ds-zoom absolute inset-0 h-full w-full object-cover"
 					/>
 				{/if}

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /design-test
+Disallow: /api/
 
 # Sitemaps
 Sitemap: https://www.maximumsolar.com.au/sitemap.xml

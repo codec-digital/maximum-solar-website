@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { CheckCircle2, MapPin, Pause, Play } from '@lucide/svelte';
+	import { fade } from 'svelte/transition';
+	import { CheckCircle2, LoaderCircle, Pause, Play } from '@lucide/svelte';
 	import StatCards from '$lib/components/site/StatCards.svelte';
 	import ContactDialog from '$lib/components/home/ContactDialog.svelte';
 	import { reveal, REVEAL } from '$lib/design-system/reveal';
@@ -9,18 +10,29 @@
 
 	let heroVideo = $state<HTMLVideoElement>();
 	let heroPlaying = $state(false);
+	// True from play() until frames are actually rendering (and again if it stalls to buffer).
+	let heroLoading = $state(false);
+
+	function playHero() {
+		if (!heroVideo) return;
+		heroLoading = true;
+		heroVideo.play().catch(() => (heroLoading = false));
+	}
 
 	onMount(() => {
-		// Motion is optional: respect reduced-motion and data-saver, the poster stays put.
+		// The video is decoration: skip it (poster only) for reduced motion, data saver,
+		// or slow connections. preload="none" means nothing downloads until play().
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-			?.saveData;
-		if (!reduce && !saveData) heroVideo?.play().catch(() => {});
+		const connection = (
+			navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+		).connection;
+		const slow = ['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
+		if (!reduce && !connection?.saveData && !slow) playHero();
 	});
 
 	function toggleHero() {
 		if (!heroVideo) return;
-		if (heroVideo.paused) heroVideo.play().catch(() => {});
+		if (heroVideo.paused) playHero();
 		else heroVideo.pause();
 	}
 
@@ -31,30 +43,47 @@
 </script>
 
 <svelte:head>
-	<link rel="preload" as="image" href="/videos/home/hero-poster.jpg" />
+	<link rel="preload" as="image" href="/videos/home/hero-loop-poster.jpg" />
 </svelte:head>
 
 <section class="relative isolate flex min-h-[86svh] items-end overflow-hidden">
 	<!-- Poster underneath for an instant first paint; the drone loop fades in once playing -->
 	<picture class="absolute inset-0 -z-20">
-		<source media="(max-aspect-ratio: 4/5)" srcset="/videos/home/hero-poster-portrait.jpg" />
-		<img src="/videos/home/hero-poster.jpg" alt="" class="h-full w-full object-cover" fetchpriority="high" />
+		<source media="(max-aspect-ratio: 4/5)" srcset="/videos/home/hero-loop-poster-portrait.jpg" />
+		<img src="/videos/home/hero-loop-poster.jpg" alt="" class="h-full w-full object-cover" fetchpriority="high" />
 	</picture>
 	<video
 		bind:this={heroVideo}
 		muted
 		loop
 		playsinline
-		preload="metadata"
+		preload="none"
 		aria-hidden="true"
 		onplay={() => (heroPlaying = true)}
-		onpause={() => (heroPlaying = false)}
+		onplaying={() => (heroLoading = false)}
+		onwaiting={() => (heroLoading = !heroVideo?.paused)}
+		onpause={() => {
+			heroPlaying = false;
+			heroLoading = false;
+		}}
+		onerror={() => (heroLoading = false)}
 		class="absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-1000 {heroPlaying
 			? 'opacity-100'
 			: 'opacity-0'}"
 	>
-		<source src="/videos/home/hero-portrait.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)" />
-		<source src="/videos/home/hero-landscape.mp4" type="video/mp4" />
+		<!-- AV1 first (smaller) where supported, H.264 fallback; portrait cut for phones -->
+		<source
+			src="/videos/home/hero-loop-900.av1.mp4"
+			type='video/mp4; codecs="av01.0.08M.08"'
+			media="(max-aspect-ratio: 4/5)"
+		/>
+		<source
+			src="/videos/home/hero-loop-900.mp4"
+			type="video/mp4"
+			media="(max-aspect-ratio: 4/5)"
+		/>
+		<source src="/videos/home/hero-loop-1920.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+		<source src="/videos/home/hero-loop-1920.mp4" type="video/mp4" />
 	</video>
 
 	<!-- Legibility layers -->
@@ -105,15 +134,18 @@
 		</div>
 	</div>
 
-	<!-- Project caption + motion control -->
+	<!-- Motion control -->
 	<div class="absolute right-3 bottom-28 flex items-center gap-2 sm:right-6 lg:right-10">
-		<div class="ds-glass hidden items-center gap-3 rounded-full py-1.5 pr-4 pl-1.5 md:flex">
-			<span class="ds-chip !h-8 !w-8 !rounded-full"><MapPin class="size-4" /></span>
-			<span class="text-xs leading-tight">
-				<span class="block font-semibold text-white">Collins St, Hobart CBD</span>
-				<span class="text-zinc-400">Commercial rooftop install</span>
+		{#if heroLoading}
+			<span
+				transition:fade={{ duration: 200 }}
+				class="ds-glass grid size-10 place-items-center rounded-full text-zinc-200"
+				role="status"
+			>
+				<LoaderCircle class="size-4 animate-spin" />
+				<span class="sr-only">Loading video</span>
 			</span>
-		</div>
+		{/if}
 		<button
 			type="button"
 			onclick={toggleHero}

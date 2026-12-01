@@ -5,6 +5,7 @@
 	import { reveal, stagger } from '$lib/design-system/reveal';
 	import { ArrowLeft, ArrowRight } from '@lucide/svelte';
 	import { pageHref, type PostSummary } from '$lib/blog/posts';
+	import { blogImage } from '$lib/blog/images';
 
 	/** Paginated blog archive (page 1 at /blog, then /blog/page/N). */
 	let { posts, page, totalPages }: { posts: PostSummary[]; page: number; totalPages: number } =
@@ -23,7 +24,11 @@
 	const pages = $derived(Array.from({ length: totalPages }, (_, i) => i + 1));
 </script>
 
-<SEO {title} {description} />
+<SEO
+	type="WebPage"
+	{title}
+	description={page > 1 ? `Page ${page} of ${totalPages} of the Maximum Solar blog. ${description}` : description}
+/>
 
 <div class="ds overflow-x-clip">
 	<PageHero compact eyebrow="Articles" lead={description}>
@@ -39,8 +44,13 @@
 			>
 				<div class="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-96">
 					<img
-						src={featured.image}
+						src={blogImage(featured.image).src}
+						srcset={blogImage(featured.image).srcset}
+						sizes="(min-width: 1024px) 640px, 100vw"
 						alt={featured.imageAlt}
+						width="1600"
+						height="1000"
+						fetchpriority="high"
 						class="ds-zoom absolute inset-0 h-full w-full object-cover"
 					/>
 				</div>
@@ -66,9 +76,14 @@
 				>
 					<div class="relative aspect-[16/10] overflow-hidden">
 						<img
-							src={post.image}
+							src={blogImage(post.image).src}
+							srcset={blogImage(post.image).srcset}
+							sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
 							alt={post.imageAlt}
+							width="800"
+							height="500"
 							loading="lazy"
+							decoding="async"
 							class="ds-zoom absolute inset-0 h-full w-full object-cover"
 						/>
 					</div>

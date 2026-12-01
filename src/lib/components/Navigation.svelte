@@ -19,6 +19,7 @@
 		X
 	} from '@lucide/svelte';
 	import { recentPosts } from '$lib/recent-posts';
+	import { blogImage } from '$lib/blog/images';
 
 	const maintenanceServices = [
 		{ name: 'System Inspections', href: '/system-inspections', icon: ClipboardCheck },
@@ -282,7 +283,10 @@
 									<a href="/blog/{post.slug}" class="group block">
 										<div class="relative h-32 overflow-hidden rounded-inner">
 											<img
-												src={post.image}
+												src={blogImage(post.image).thumb}
+												loading="lazy"
+												width="800"
+												height="500"
 												alt={post.imageAlt ?? post.title}
 												class="ds-zoom absolute inset-0 h-full w-full object-cover"
 											/>

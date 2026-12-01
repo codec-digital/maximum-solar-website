@@ -5,14 +5,16 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
-		"prebuild": "node src/lib/sitemap-generator.js",
+		"prebuild": "node src/lib/sitemap-generator.js && node scripts/optimise-blog-images.mjs",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "prettier --write .",
-		"lint": "prettier --check ."
+		"lint": "prettier --check .",
+		"predev": "node scripts/optimise-blog-images.mjs",
+		"assets:brand": "node scripts/generate-brand-assets.mjs"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^6.0.0",
@@ -42,6 +44,8 @@
 		"vite": "^6.2.6"
 	},
 	"dependencies": {
+		"@fontsource/anton": "^5.3.0",
+		"@fontsource/open-sans": "^5.3.0",
 		"@lucide/svelte": "^0.525.0",
 		"bits-ui": "^1.0.0-next.98",
 		"clsx": "^2.1.1",

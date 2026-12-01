@@ -1,9 +1,11 @@
 import { mdsvex } from 'mdsvex';
+import remarkOptimisedImages from './src/lib/blog/remark-optimised-images.js';
 import adapter from '@sveltejs/adapter-vercel';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 const mdsvexOptions = {
 	extensions: ['.md'],
+	remarkPlugins: [remarkOptimisedImages],
 	layout: {
 		blog: 'src/routes/blog/_layout.svelte'
 	}

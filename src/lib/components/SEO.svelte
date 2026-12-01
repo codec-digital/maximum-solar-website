@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import { SITE_URL } from '$lib/site';
+	import { ogImageFor } from '$lib/seo/og';
 
 	// Define types for our props
 	type SchemaType =
@@ -16,12 +17,14 @@
 	export let title = 'Maximum Solar - Your Local Tasmanian Solar Company';
 	export let description =
 		'Tasmanian-owned solar experts offering high-quality installations in Hobart and beyond. Reduce bills and carbon footprint. Get a free quote for your home today.';
+	// Accepted for backwards compatibility; search engines ignore meta keywords, so it isn't rendered.
 	export let keywords = '';
 	export let canonical = `${SITE_URL}${$page.url.pathname}`;
 	export let siteName = 'Maximum Solar';
-	export let imageURL = '/images/hero.jpg';
+	// Per-page 1200x630 share image (falls back to the default); blog posts pass their own.
+	export let imageURL = ogImageFor($page.url.pathname);
 	export let imageAlt: string | null = null;
-	export let logo = '/images/logo-black.png';
+	export let logo = '/images/logo-512.png';
 	export let author = 'Maximum Solar';
 	// Article bylines are usually the company rather than an individual, so the
 	// schema author entity type is configurable.
@@ -33,7 +36,6 @@
 	export let openGraph = true;
 	export let schemaOrg = true;
 	export let socials: string[] = [];
-	export let language = 'en';
 	export let publishedTime: string | null = null;
 	export let modifiedTime: string | null = null;
 	export let preconnect: string[] = [];
@@ -42,6 +44,10 @@
 	// that shouldn't appear in the schema headline.
 	export let headline: string | null = null;
 	export let faq: { question: string; answer: string }[] = [];
+	// Breadcrumb trail for BreadcrumbList structured data. Built automatically from
+	// the URL and page title when not supplied.
+	export let breadcrumbs: { name: string; path: string }[] | null = null;
+	void keywords;
 
 	// Make image URLs absolute. Build from SITE_URL (not $page.url.origin) so
 	// prerendered pages get the real domain rather than the sveltekit-prerender placeholder.
@@ -76,8 +82,8 @@
 				logo: {
 					'@type': 'ImageObject',
 					url: absoluteLogoURL,
-					width: 192,
-					height: 192
+					width: 512,
+					height: 512
 				}
 			},
 			datePublished: publishedTime,
@@ -98,8 +104,8 @@
 				logo: {
 					'@type': 'ImageObject',
 					url: absoluteLogoURL,
-					width: 192,
-					height: 192
+					width: 512,
+					height: 512
 				}
 			}
 		};
@@ -136,6 +142,35 @@
 				}))
 			}
 		: null;
+	// BreadcrumbList: Home > (Blog) > current page. Skipped on the homepage.
+	const pathname = $page.url.pathname;
+	const shortTitle = (headline || title).split(/ [|\-–] /)[0].trim();
+	const trail =
+		breadcrumbs ??
+		(pathname === '/'
+			? []
+			: [
+					{ name: 'Home', path: '/' },
+					...(pathname.startsWith('/blog/') ? [{ name: 'Blog', path: '/blog' }] : []),
+					{
+						name: pathname.startsWith('/blog/page/') ? 'Blog' : shortTitle,
+						path: pathname.startsWith('/blog/page/') ? '/blog' : pathname
+					}
+				].filter((c, i, all) => all.findIndex((d) => d.path === c.path) === i));
+	const breadcrumbLdScript =
+		trail.length > 1
+			? `<script type="application/ld+json">${JSON.stringify({
+					'@context': 'https://schema.org',
+					'@type': 'BreadcrumbList',
+					itemListElement: trail.map((c, i) => ({
+						'@type': 'ListItem',
+						position: i + 1,
+						name: c.name,
+						item: `${SITE_URL}${c.path === '/' ? '/' : c.path}`
+					}))
+				})}${'<'}/script>`
+			: '';
+
 	const faqLdScript = faqSchema
 		? `<script type="application/ld+json">${JSON.stringify(faqSchema)}${'<'}/script>`
 		: '';
@@ -145,15 +180,10 @@
 	<!-- Basic Meta Tags -->
 	<meta name="robots" content={index ? 'index, follow' : 'noindex'} />
 	<title>{title || siteName}</title>
-	<meta name="language" content={language} />
 	<link rel="canonical" href={canonical} />
 
 	{#if description}
 		<meta name="description" content={description} />
-	{/if}
-
-	{#if keywords}
-		<meta name="keywords" content={keywords} />
 	{/if}
 
 	{#if author}
@@ -178,6 +208,10 @@
 
 		{#if absoluteImageURL}
 			<meta property="og:image" content={absoluteImageURL} />
+			{#if absoluteImageURL.includes('/images/og/')}
+				<meta property="og:image:width" content="1200" />
+				<meta property="og:image:height" content="630" />
+			{/if}
 			<meta property="og:image:alt" content={imageAlt || title || siteName} />
 		{/if}
 
@@ -214,6 +248,11 @@
 	<!-- Schema.org structured data -->
 	{#if schemaOrg}
 		{@html jsonLdScript}
+	{/if}
+
+	<!-- BreadcrumbList structured data -->
+	{#if breadcrumbLdScript}
+		{@html breadcrumbLdScript}
 	{/if}
 
 	<!-- FAQPage structured data -->

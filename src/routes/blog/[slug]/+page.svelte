@@ -3,6 +3,7 @@
 	import QuoteBand from '$lib/components/site/QuoteBand.svelte';
 	import { reveal, REVEAL } from '$lib/design-system/reveal';
 	import { ArrowLeft } from '@lucide/svelte';
+	import { blogImage } from '$lib/blog/images';
 
 	let { data } = $props();
 
@@ -12,6 +13,8 @@
 		title: data.post.metaTitle ?? `Maximum Solar | ${data.post.title}`,
 		description: data.post.description
 	});
+
+	const image = $derived(blogImage(data.post.image));
 
 	const published = $derived(
 		new Date(data.post.publishedAt).toLocaleDateString('en-AU', {
@@ -30,7 +33,7 @@
 	name={data.post.title}
 	author={data.post.author}
 	authorType="Organization"
-	imageURL={data.post.image}
+	imageURL={image.og}
 	imageAlt={data.post.imageAlt}
 	publishedTime={data.post.publishedAt}
 	modifiedTime={data.post.updatedAt ?? null}
@@ -58,7 +61,16 @@
 	{#if data.post.image}
 		<div class="relative z-10 mx-auto -mb-24 max-w-5xl px-6 lg:px-10" use:reveal={REVEAL.lede * 3}>
 			<div class="aspect-video overflow-hidden rounded-panel bg-ink-850 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
-				<img src={data.post.image} alt={data.post.imageAlt} class="h-full w-full object-cover" />
+				<img
+					src={image.src}
+					srcset={image.srcset}
+					sizes="(min-width: 1024px) 960px, 100vw"
+					alt={data.post.imageAlt}
+					width="1600"
+					height="900"
+					fetchpriority="high"
+					class="h-full w-full object-cover"
+				/>
 			</div>
 		</div>
 	{/if}
