@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import Input from '$lib/components/ui/input/input.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
@@ -11,10 +10,6 @@
 	let success = $state(false);
 	let error = $state('');
 
-	onMount(() => {
-		const form = document.querySelector('form');
-		form.addEventListener('submit', handleSubmit);
-	});
 
 	function resetForm() {
 		if (success) {
@@ -24,7 +19,7 @@
 		}
 	}
 
-	async function handleSubmit(event) {
+	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		loading = true;
 		error = '';
@@ -52,7 +47,7 @@
 	}
 </script>
 
-<form class="w-full max-w-md">
+<form class="w-full max-w-md" onsubmit={handleSubmit}>
 	<div class="relative flex w-full items-center justify-center">
 		<div class="flex-grow">
 			<Input
@@ -62,7 +57,7 @@
 				name="email"
 				bind:value={email}
 				required
-				class="h-12 w-full rounded-full border-none bg-zinc-800 pr-4 pl-4 text-white placeholder:text-white/60 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none"
+				class="h-14 w-full rounded-full border-none bg-ink-800 pr-16 pl-5 text-white placeholder:text-white/50"
 				on:focus={resetForm}
 			/>
 		</div>
@@ -71,8 +66,8 @@
 			type="submit"
 			size="icon"
 			class="{success
-				? 'bg-[#FFC640] hover:bg-[#FFC640]/80'
-				: 'bg-[#FFC640] hover:bg-[#FFC640]/80'} absolute right-2 flex items-center justify-center rounded-full font-bold text-white transition duration-300 ease-in-out"
+				? 'bg-gold-gradient hover:shadow-glow-gold'
+				: 'bg-gold-gradient hover:shadow-glow-gold'} absolute right-2 flex items-center justify-center rounded-full font-bold text-[#1f1400]"
 			disabled={loading || success}
 		>
 			{#if loading}

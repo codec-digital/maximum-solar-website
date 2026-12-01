@@ -27,10 +27,10 @@
 			<button
 				onclick={() => handleSelect(option.label, option.midpoint)}
 				class={cn(
-					'rounded-xl border-2 p-4 text-center transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+					'rounded-inner border-2 p-4 text-center transition-all hover:bg-white/8',
 					quizStore.inputs.quarterlyBillLabel === option.label
-						? 'border-[#FFC640] bg-zinc-800'
-						: 'border-zinc-700 bg-zinc-900/50'
+						? 'border-gold-400 bg-gold-400/10'
+						: 'border-transparent bg-white/5'
 				)}
 			>
 				<span class="text-base font-semibold text-white">{option.label}</span>

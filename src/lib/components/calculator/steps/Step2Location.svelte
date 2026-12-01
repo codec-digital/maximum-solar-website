@@ -53,9 +53,9 @@
 				bind:value={postcode}
 				oninput={handleInput}
 				onkeydown={(e) => e.key === 'Enter' && handleSubmit()}
-				class="w-full rounded-xl border-2 bg-zinc-800 py-3.5 pr-4 pl-11 text-base text-white outline-none transition-all placeholder:text-zinc-500 focus:border-[#FFC640] {error
+				class="w-full rounded-full border-2 bg-ink-800 py-3.5 pr-4 pl-11 text-base text-white outline-none transition-all placeholder:text-zinc-500 focus:border-gold-400 {error
 					? 'border-red-500'
-					: 'border-zinc-700'}"
+					: 'border-transparent'}"
 			/>
 		</div>
 		{#if error}
@@ -63,9 +63,9 @@
 		{/if}
 
 		<Button
+		size="lg"
 			onclick={handleSubmit}
-			class="mt-6 w-full rounded-xl py-3 text-base font-semibold"
-			style="background-color: #FFC640; color: #1a1a1a;"
+			class="mt-6 w-full"
 		>
 			Continue
 		</Button>

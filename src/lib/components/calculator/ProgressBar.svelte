@@ -17,7 +17,7 @@
 	<div class="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
 		<div
 			class="h-full rounded-full transition-all duration-500 ease-out"
-			style="width: {percent}%; background-color: #FFC640;"
+			style="width: {percent}%; background: var(--ds-gold-gradient);"
 		></div>
 	</div>
 </div>

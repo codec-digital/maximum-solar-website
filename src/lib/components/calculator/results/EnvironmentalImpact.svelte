@@ -14,10 +14,9 @@
 </script>
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-	<div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+	<div class="rounded-card bg-white/4 p-6">
 		<div
-			class="mb-3 flex size-12 items-center justify-center rounded-xl"
-			style="background-color: #FFC640;"
+			class="mb-3 flex size-12 items-center justify-center rounded-inner bg-gold-gradient text-[#1f1400]"
 		>
 			<Leaf class="size-6 text-zinc-900" />
 		</div>
@@ -31,10 +30,9 @@
 		</p>
 	</div>
 
-	<div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+	<div class="rounded-card bg-white/4 p-6">
 		<div
-			class="mb-3 flex size-12 items-center justify-center rounded-xl"
-			style="background-color: #FFC640;"
+			class="mb-3 flex size-12 items-center justify-center rounded-inner bg-gold-gradient text-[#1f1400]"
 		>
 			<Trees class="size-6 text-zinc-900" />
 		</div>
@@ -45,10 +43,9 @@
 		</p>
 	</div>
 
-	<div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+	<div class="rounded-card bg-white/4 p-6">
 		<div
-			class="mb-3 flex size-12 items-center justify-center rounded-xl"
-			style="background-color: #FFC640;"
+			class="mb-3 flex size-12 items-center justify-center rounded-inner bg-gold-gradient text-[#1f1400]"
 		>
 			<Car class="size-6 text-zinc-900" />
 		</div>

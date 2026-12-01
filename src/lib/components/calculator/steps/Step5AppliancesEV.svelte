@@ -60,16 +60,16 @@
 					<button
 						onclick={() => toggleAppliance(appliance.key)}
 						class={cn(
-							'flex items-center gap-4 rounded-xl border-2 p-4 text-left transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+							'flex items-center gap-4 rounded-inner border-2 p-4 text-left transition-all hover:bg-white/8',
 							quizState.inputs[appliance.key]
-								? 'border-[#FFC640] bg-zinc-800'
-								: 'border-zinc-700 bg-zinc-900/50'
+								? 'border-gold-400 bg-gold-400/10'
+								: 'border-transparent bg-white/5'
 						)}
 					>
 						<div class={cn(
 							'flex size-10 flex-shrink-0 items-center justify-center rounded-full transition-colors',
 							quizState.inputs[appliance.key]
-								? 'bg-[#FFC640] text-zinc-900'
+								? 'bg-gold-gradient text-zinc-900'
 								: 'bg-zinc-800 text-zinc-400'
 						)}>
 							<appliance.icon class="size-5" />
@@ -78,7 +78,7 @@
 						<div class={cn(
 							'size-5 rounded border-2 transition-colors',
 							quizState.inputs[appliance.key]
-								? 'border-[#FFC640] bg-[#FFC640]'
+								? 'border-gold-400 bg-gold-gradient'
 								: 'border-zinc-600 bg-zinc-800'
 						)}>
 							{#if quizState.inputs[appliance.key]}
@@ -94,22 +94,22 @@
 				<button
 					onclick={toggleNone}
 					class={cn(
-						'flex items-center gap-4 rounded-xl border-2 p-4 text-left transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+						'flex items-center gap-4 rounded-inner border-2 p-4 text-left transition-all hover:bg-white/8',
 						noneSelected
-							? 'border-[#FFC640] bg-zinc-800'
-							: 'border-zinc-700 bg-zinc-900/50'
+							? 'border-gold-400 bg-gold-400/10'
+							: 'border-transparent bg-white/5'
 					)}
 				>
 					<div class={cn(
 						'flex size-10 flex-shrink-0 items-center justify-center rounded-full transition-colors',
-						noneSelected ? 'bg-[#FFC640] text-zinc-900' : 'bg-zinc-800 text-zinc-400'
+						noneSelected ? 'bg-gold-gradient text-zinc-900' : 'bg-zinc-800 text-zinc-400'
 					)}>
 						<X class="size-5" />
 					</div>
 					<span class="flex-1 text-sm font-medium text-white">None of the above</span>
 					<div class={cn(
 						'size-5 rounded border-2 transition-colors',
-						noneSelected ? 'border-[#FFC640] bg-[#FFC640]' : 'border-zinc-600 bg-zinc-800'
+						noneSelected ? 'border-gold-400 bg-gold-gradient' : 'border-zinc-600 bg-zinc-800'
 					)}>
 						{#if noneSelected}
 							<svg viewBox="0 0 20 20" fill="currentColor" class="text-zinc-900">
@@ -129,10 +129,10 @@
 					<button
 						onclick={() => { quizState.inputs.hasEvPlanned = true; }}
 						class={cn(
-							'rounded-xl border-2 py-3 text-sm font-semibold transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+							'rounded-inner border-2 py-3 text-sm font-semibold transition-all hover:bg-white/8',
 							quizState.inputs.hasEvPlanned
-								? 'border-[#FFC640] bg-zinc-800 text-white'
-								: 'border-zinc-700 bg-zinc-900/50 text-zinc-400'
+								? 'border-gold-400 bg-gold-400/10 text-white'
+								: 'border-transparent bg-white/5 text-zinc-400'
 						)}
 					>
 						Yes
@@ -140,10 +140,10 @@
 					<button
 						onclick={() => { quizState.inputs.hasEvPlanned = false; }}
 						class={cn(
-							'rounded-xl border-2 py-3 text-sm font-semibold transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+							'rounded-inner border-2 py-3 text-sm font-semibold transition-all hover:bg-white/8',
 							quizState.inputs.hasEvPlanned === false
-								? 'border-[#FFC640] bg-zinc-800 text-white'
-								: 'border-zinc-700 bg-zinc-900/50 text-zinc-400'
+								? 'border-gold-400 bg-gold-400/10 text-white'
+								: 'border-transparent bg-white/5 text-zinc-400'
 						)}
 					>
 						No
@@ -154,8 +154,7 @@
 
 		<button
 			onclick={handleContinue}
-			class="w-full rounded-xl py-3.5 text-base font-semibold text-zinc-900 transition-opacity hover:opacity-90"
-			style="background-color: #FFC640;"
+			class="ds-btn ds-btn-gold ds-btn-lg w-full"
 		>
 			Continue
 		</button>

@@ -13,7 +13,7 @@
 	const maxKwh = $derived(Math.max(...result.monthlyYieldKwh));
 </script>
 
-<div in:fade={{ duration: 300 }} class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+<div in:fade={{ duration: 300 }} class="rounded-card bg-white/4 p-6">
 	<h3 class="mb-1 font-heading text-xl font-bold text-white">Monthly Solar Production</h3>
 	<p class="mb-6 text-sm text-zinc-400">Estimated generation per month (kWh)</p>
 

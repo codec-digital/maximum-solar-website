@@ -1,195 +1,161 @@
 <script lang="ts">
 	import Seo from '$lib/components/SEO.svelte';
-	import * as Accordion from '$lib/components/ui/accordion';
-	import * as Carousel from '$lib/components/ui/carousel';
-	import * as Tabs from '$lib/components/ui/tabs';
-	import { Button } from '$lib/components/ui/button';
-	import { slide, fade } from 'svelte/transition';
+	import ContactDialog from '$lib/components/home/ContactDialog.svelte';
+	import PageHero from '$lib/components/site/PageHero.svelte';
+	import SectionHeader from '$lib/components/site/SectionHeader.svelte';
+	import FaqSection from '$lib/components/site/FaqSection.svelte';
+	import QuoteBand from '$lib/components/site/QuoteBand.svelte';
+	import { reveal, REVEAL, stagger } from '$lib/design-system/reveal';
+	import { fade } from 'svelte/transition';
 	import {
 		ArrowRight,
-		CheckCircle,
-		Shield,
-		Wrench,
-		Zap,
+		BarChart3,
+		ClipboardCheck,
+		Cloud,
 		Home,
 		Search,
-		Cloud,
-		BarChart3
+		Shield,
+		Wrench,
+		Zap
 	} from '@lucide/svelte';
-	import MailingList from '$lib/components/MailingList.svelte';
-	import ContactDialog from '$lib/components/home/ContactDialog.svelte';
 
-	let activeTab = 'all';
+	import heroImage from '$lib/assets/images/site-maintenance.jpg?enhanced';
+	import tindo from '$lib/assets/images/logos/tindo.png?enhanced';
+	import sungrow from '$lib/assets/images/logos/sungrow.jpg?enhanced';
+	import fronius from '$lib/assets/images/logos/fronius.jpg?enhanced';
+	import sma from '$lib/assets/images/logos/sma.png?enhanced';
+	import trina from '$lib/assets/images/logos/trina.png?enhanced';
 
-	const serviceCategories = {
-		roofing: {
-			title: 'Roofing Services',
-			icon: Home,
-			items: [
-				{
-					name: 'Roof Assessments',
-					icon: Search,
-					description:
-						'Our experienced team conducts thorough inspections to identify leaks, wear, storm damage, and structural issues before they become costly problems.'
-				},
-				{
-					name: 'Roof Maintenance',
-					icon: Wrench,
-					description:
-						'Regular upkeep, including gutter cleaning, minor repairs, and preventative treatments, extends the life of your roof and protects your property.'
-				},
-				{
-					name: 'Repairs & Re-Roofs (Pre-Installs)',
-					icon: Shield,
-					description:
-						'We handle everything from patching leaks to complete re-roofing, ensuring your property is ready for solar installation or just Tasmanian weather.'
-				},
-				{
-					name: 'Roof Painting',
-					icon: Cloud,
-					description:
-						'Our premium paints and coatings protect your roof from the elements, improve energy efficiency by reflecting heat, and give your home a fresh, attractive look.'
-				}
-			]
-		},
-		electrical: {
-			title: 'Electrical Services',
-			icon: Zap,
-			items: [
-				{
-					name: 'Electrical Maintenance',
-					icon: Zap,
-					description:
-						'From switchboard upgrades to safety checks and rewiring, our licensed electricians ensure your system is safe, compliant, and future-ready.'
-				},
-				{
-					name: 'New & Old Systems',
-					icon: Shield,
-					description:
-						"We service both modern and legacy systems, bringing older properties up to today's standards."
-				}
-			]
-		},
-		heatpumps: {
-			title: 'Heat Pumps',
-			icon: Wrench,
-			items: [
-				{
-					name: 'Installation & Maintenance',
-					icon: Wrench,
-					description:
-						'Heat pumps are a smart, energy-efficient choice for Tasmanian homes. We offer expert installation, regular servicing, and repairs to keep your system running smoothly.'
-				}
-			]
-		}
+	type Category = 'roofing' | 'electrical' | 'heatpumps' | 'energy';
+	const services: { category: Category; name: string; icon: typeof Home; description: string }[] =
+		[
+			{
+				category: 'roofing',
+				name: 'Roof Assessments',
+				icon: Search,
+				description:
+					'Our experienced team conducts thorough inspections to identify leaks, wear, storm damage, and structural issues before they become costly problems.'
+			},
+			{
+				category: 'roofing',
+				name: 'Roof Maintenance',
+				icon: Wrench,
+				description:
+					'Regular upkeep, including gutter cleaning, minor repairs, and preventative treatments, extends the life of your roof and protects your property.'
+			},
+			{
+				category: 'roofing',
+				name: 'Repairs & Re-Roofs (Pre-Installs)',
+				icon: Shield,
+				description:
+					'We handle everything from patching leaks to complete re-roofing, ensuring your property is ready for solar installation or just Tasmanian weather.'
+			},
+			{
+				category: 'roofing',
+				name: 'Roof Painting',
+				icon: Cloud,
+				description:
+					'Our premium paints and coatings protect your roof from the elements, improve energy efficiency by reflecting heat, and give your home a fresh, attractive look.'
+			},
+			{
+				category: 'electrical',
+				name: 'Electrical Maintenance',
+				icon: Zap,
+				description:
+					'From switchboard upgrades to safety checks and rewiring, our licensed electricians ensure your system is safe, compliant, and future-ready.'
+			},
+			{
+				category: 'electrical',
+				name: 'New & Old Systems',
+				icon: Shield,
+				description:
+					"We service both modern and legacy systems, bringing older properties up to today's standards."
+			},
+			{
+				category: 'heatpumps',
+				name: 'Installation & Maintenance',
+				icon: Wrench,
+				description:
+					'Heat pumps are a smart, energy-efficient choice for Tasmanian homes. We offer expert installation, regular servicing, and repairs to keep your system running smoothly.'
+			},
+			{
+				category: 'energy',
+				name: 'Professional Energy Assessment',
+				icon: BarChart3,
+				description:
+					"Our experts assess your property's energy use and provide practical recommendations to cut costs and boost efficiency."
+			}
+		];
+	const categoryLabels: Record<Category, string> = {
+		roofing: 'Roofing Services',
+		electrical: 'Electrical Services',
+		heatpumps: 'Heat Pumps',
+		energy: 'Energy Services'
 	};
+	const tabs: { value: 'all' | Category; label: string; icon: typeof Home }[] = [
+		{ value: 'all', label: 'All', icon: Shield },
+		{ value: 'roofing', label: 'Roofing', icon: Home },
+		{ value: 'electrical', label: 'Electrical', icon: Zap },
+		{ value: 'heatpumps', label: 'Heat Pumps', icon: Wrench }
+	];
+	let activeTab = $state<'all' | Category>('all');
+	const visible = $derived(
+		activeTab === 'all' ? services : services.filter((s) => s.category === activeTab)
+	);
 
-	const whyChooseUs = [
+	const brands = [
+		{ src: tindo, alt: 'Tindo' },
+		{ src: sungrow, alt: 'Sungrow' },
+		{ src: fronius, alt: 'Fronius' },
+		{ src: sma, alt: 'SMA' },
+		{ src: trina, alt: 'Trina' }
+	];
+
+	const faqs = [
 		{
-			title: 'Quality Assurance',
-			description:
-				'We use only high-quality materials and employ experienced, licensed tradespeople. All our work is covered by industry-leading warranties.'
+			question: 'Why is regular roof maintenance important?',
+			answer:
+				"Tasmania's weather can be harsh on roofs. Regular maintenance prevents leaks, extends roof lifespan, and protects your property from water damage and costly repairs."
 		},
 		{
-			title: 'Sustainability Focus',
-			description:
-				'Our services are designed to improve energy efficiency, reduce your carbon footprint, and support a cleaner Tasmania.'
+			question: 'What are the benefits of roof painting?',
+			answer:
+				"Roof painting shields your roof from UV and weather damage, improves energy efficiency by reflecting sunlight, and enhances your home's appearance."
 		},
 		{
-			title: 'One-Stop Shop',
-			description:
-				'From your roof to your renewable energy systems, we handle everything in-house, saving you time and hassle.'
+			question: 'How often should I have my roof inspected?',
+			answer:
+				'We recommend annual inspections, especially after storms or heavy rainfall. Early detection of issues saves money in the long run.'
 		},
 		{
-			title: 'Customer Testimonials',
-			description:
-				'Trusted by thousands of Tasmanians, see our before-and-after photos and read real customer reviews.'
+			question: 'What does an energy audit involve?',
+			answer:
+				"We assess your property's energy consumption, insulation, and appliances, then suggest practical improvements to reduce costs and environmental impact."
+		},
+		{
+			question: 'Why install a heat pump?',
+			answer:
+				'Heat pumps are highly efficient for both heating and cooling, helping you save on energy bills and reduce emissions.'
+		},
+		{
+			question: 'Do you offer warranties?',
+			answer: 'Yes, all our work is backed by strong warranties and our commitment to quality.'
+		},
+		{
+			question: 'Are your technicians licensed and insured?',
+			answer:
+				'Absolutely. All Maximum Solar staff are fully qualified, licensed, and insured for your peace of mind.'
+		},
+		{
+			question: 'Can you coordinate multiple jobs at once?',
+			answer:
+				'Yes! Our one-stop approach means we can handle roofing, electrical, and renewable upgrades in a single, streamlined project.'
 		}
 	];
 
-	const faqSections = [
-		{
-			title: 'Maintenance FAQs',
-			items: [
-				{
-					question: 'Why is regular roof maintenance important?',
-					answer: `
-					<p class="pb-6 text-base text-white">
-					Tasmania's weather can be harsh on roofs. Regular maintenance prevents leaks, extends roof lifespan, and protects your property from water damage and costly repairs.
-					</p>
-					`
-				},
-				{
-					question: 'What are the benefits of roof painting?',
-					answer: `
-					<p class="pb-6 text-base text-white">
-					Roof painting shields your roof from UV and weather damage, improves energy efficiency by reflecting sunlight, and enhances your home's appearance.
-					</p>
-					`
-				},
-				{
-					question: 'How often should I have my roof inspected?',
-					answer: `
-					<p class="pb-6 text-base text-white">
-					We recommend annual inspections, especially after storms or heavy rainfall. Early detection of issues saves money in the long run.
-					</p>
-					`
-				},
-				{
-					question: 'What does an energy audit involve?',
-					answer: `
-					<p class="pb-6 text-base text-white">
-					We assess your property's energy consumption, insulation, and appliances, then suggest practical improvements to reduce costs and environmental impact.
-					</p>
-					`
-				},
-				{
-					question: 'Why install a heat pump?',
-					answer: `
-					<p class="pb-6 text-base text-white">
-					Heat pumps are highly efficient for both heating and cooling, helping you save on energy bills and reduce emissions.
-					</p>
-					`
-				},
-				{
-					question: 'Do you offer warranties?',
-					answer: `
-					<p class="pb-6 text-base text-white">
-					Yes, all our work is backed by strong warranties and our commitment to quality.
-					</p>
-					`
-				},
-				{
-					question: 'Are your technicians licensed and insured?',
-					answer: `
-					<p class="pb-6 text-base text-white">
-					Absolutely. All Maximum Solar staff are fully qualified, licensed, and insured for your peace of mind.
-					</p>
-					`
-				},
-				{
-					question: 'Can you coordinate multiple jobs at once?',
-					answer: `
-					<p class="pb-6 text-base text-white">
-					Yes! Our one-stop approach means we can handle roofing, electrical, and renewable upgrades in a single, streamlined project.
-					</p>
-					`
-				}
-			]
-		}
-	];
-
-	function handleAnchorClick(event: Event) {
-		event.preventDefault();
-		const link = event.currentTarget as HTMLAnchorElement;
-		const anchorId = new URL(link.href).hash.replace('#', '');
-		const anchor = document.getElementById(anchorId);
-		if (anchor) {
-			window.scrollTo({
-				top: anchor.offsetTop - 100,
-				behavior: 'smooth'
-			});
-		}
+	function scrollTo(e: MouseEvent, id: string) {
+		e.preventDefault();
+		document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 	}
 </script>
 
@@ -198,436 +164,176 @@
 	description="Comprehensive home maintenance services in Tasmania including roofing, electrical work, solar system care, and property maintenance. Professional, reliable service for residential and commercial properties."
 	keywords="home maintenance Tasmania, property maintenance services, roofing services Hobart, electrical maintenance, solar system maintenance, building maintenance, residential maintenance"
 	type="WebPage"
+	faq={faqs}
 />
 
-<!-- Hero Section -->
-<section class="relative overflow-hidden bg-black pt-14">
-	<div class="absolute inset-0 z-0">
-		<enhanced:img
-			class="h-full w-full object-cover opacity-60"
-			src="/src/lib/assets/images/site-maintenance.jpg"
-			sizes="min(1280px, 100vw)"
-			alt="Professional maintenance services in Tasmania"
-		/>
-		<div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/15 to-black/10"></div>
-	</div>
+<div class="ds overflow-x-clip">
+	<PageHero
+		eyebrow="Home maintenance · Tasmania"
+		image={heroImage}
+		imageAlt="Professional maintenance services in Tasmania"
+		lead="Maximum Solar gives you the competitive edge when preparing your home for solar."
+	>
+		{#snippet title()}Home <span class="ds-text-gold">Maintenance</span>{/snippet}
+		{#snippet actions()}
+			<a href="#contact" onclick={(e) => scrollTo(e, 'contact')} class="ds-btn ds-btn-gold ds-btn-lg"
+				>Book free consultation <ArrowRight class="size-5" /></a
+			>
+			<a href="#services" onclick={(e) => scrollTo(e, 'services')} class="ds-btn ds-btn-ghost ds-btn-lg"
+				>Our services</a
+			>
+		{/snippet}
+		<p class="mt-6 max-w-2xl text-zinc-300">
+			As Tasmania’s trusted one-stop shop, we specialise in restoring and optimising your property’s
+			key systems in roofing and electrical to ensure your home is ready for a seamless solar
+			installation.
+		</p>
+	</PageHero>
 
-	<div class="relative mx-auto max-w-7xl px-6 pt-56 pb-24 lg:px-8 lg:pb-20">
-		<div class="mx-auto max-w-4xl text-center">
-			<h1 class="font-heading max-w-5xl text-5xl font-bold text-white lg:text-7xl">
-				<span class="block">Home Maintenance</span>
-			</h1>
-			<p class="font-heading mt-6 max-w-4xl text-2xl font-medium text-white">
-				Maximum Solar gives you the competitive edge when preparing your home for solar.
-			</p>
-			<p class="mt-6 max-w-3xl text-lg font-semibold text-white">
-				As Tasmania’s trusted one-stop shop, we specialise in restoring and optimising your
-				property’s key systems in roofing and electrical to ensure your home is ready for a seamless
-				solar installation.
-			</p>
-			<div class="mt-10 flex flex-col items-center justify-center gap-4 lg:flex-row">
-				<a
-					href="#contact"
-					on:click={handleAnchorClick}
-					class="inline-flex items-center justify-center rounded-full bg-[#FFC640] px-8 py-4 text-lg font-semibold text-black transition hover:bg-[#FFD700]"
-				>
-					Book Free Consultation
-					<ArrowRight class="ml-2 h-5 w-5" />
-				</a>
-				<a
-					href="#services"
-					on:click={handleAnchorClick}
-					class="inline-flex items-center justify-center rounded-full border-2 border-white/50 bg-black/30 px-8 py-4 text-lg font-semibold text-white transition hover:bg-black/50"
-				>
-					Our Services
-				</a>
+	<!-- Protecting your investment -->
+	<section id="about" class="mx-auto max-w-7xl scroll-mt-24 px-6 py-24 sm:py-32 lg:px-10">
+		<div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+			<div class="lg:col-span-5" use:reveal>
+				<p class="ds-eyebrow">One-stop shop</p>
+				<h2 class="ds-h2 mt-5 text-white">Protecting your investment</h2>
+			</div>
+			<div class="space-y-6 lg:col-span-7" use:reveal={REVEAL.lede}>
+				<p class="ds-lead text-zinc-200">
+					Your home or business is a major investment, and keeping it in top condition is essential
+					for comfort, safety, and long-term value. From storm-damaged roofs to ageing electrical
+					systems and the latest in renewable technology, Maximum Solar is your one-stop shop for
+					expert maintenance and installations across Tasmania.
+				</p>
+				<p class="leading-8 text-zinc-400">
+					With our convenient, all-in-one approach, you benefit from local expertise, quality
+					workmanship, and the peace of mind that comes from working with a single, trusted provider.
+				</p>
 			</div>
 		</div>
-	</div>
-</section>
 
-<!-- Introduction Section -->
-<section id="about" class="mx-auto bg-white py-20">
-	<div class="mx-auto max-w-4xl px-6 text-center">
-		<h2 class="font-heading text-4xl font-semibold text-black sm:text-5xl">
-			Protecting Your Investment
-		</h2>
-		<p class="mx-auto mt-6 max-w-3xl text-lg text-gray-700">
-			Your home or business is a major investment, and keeping it in top condition is essential for
-			comfort, safety, and long-term value. From storm-damaged roofs to ageing electrical systems
-			and the latest in renewable technology, Maximum Solar is your one-stop shop for expert
-			maintenance and installations across Tasmania.
-		</p>
-		<p class="mx-auto mt-4 max-w-3xl text-lg text-gray-700">
-			With our convenient, all-in-one approach, you benefit from local expertise, quality
-			workmanship, and the peace of mind that comes from working with a single, trusted provider.
-		</p>
-	</div>
-	<div class="mx-auto my-12 grid max-w-7xl gap-8 px-4 md:grid-cols-2 lg:my-20">
-		<div class="mx-auto flex flex-col items-center justify-center text-center">
-			<h2 class="font-heading text-2xl lg:text-3xl">Pre-Installation Services</h2>
-			<p class="mt-4 text-lg text-gray-700">
-				We take care of essential tasks like re-roofing and painting to ensure your property is in
-				peak condition before your solar system is installed. Our tailored approach prepares your
-				home for optimal solar performance and helps prevent future issues.
-			</p>
+		<div class="mt-14 grid gap-4 lg:grid-cols-2">
+			<div class="ds-card p-6 sm:p-8" use:reveal>
+				<span class="ds-chip ds-chip-gold"><Home class="size-5" /></span>
+				<h3 class="ds-h3 mt-8 text-white">Pre-Installation Services</h3>
+				<p class="mt-3 text-zinc-400">
+					We take care of essential tasks like re-roofing and painting to ensure your property is in
+					peak condition before your solar system is installed. Our tailored approach prepares your
+					home for optimal solar performance and helps prevent future issues.
+				</p>
+			</div>
+			<div class="ds-card p-6 sm:p-8" use:reveal={stagger(1)}>
+				<span class="ds-chip ds-chip-gold"><ClipboardCheck class="size-5" /></span>
+				<h3 class="ds-h3 mt-8 text-white">Post-Installation Integrity Checks</h3>
+				<p class="mt-3 text-zinc-400">
+					For homes with existing solar, our team conducts thorough integrity checks to make sure your
+					roof continues to support your solar system safely and reliably. This proactive service
+					helps maintain the performance and longevity of your solar investment.
+				</p>
+			</div>
 		</div>
-		<div class="mx-auto flex flex-col items-center justify-center text-center">
-			<h2 class="font-heading text-2xl lg:text-3xl">Post-Installation Integrity Checks</h2>
-			<p class="mt-4 text-lg text-gray-700">
-				For homes with existing solar, our team conducts thorough integrity checks to make sure your
-				roof continues to support your solar system safely and reliably. This proactive service
-				helps maintain the performance and longevity of your solar investment.
-			</p>
+		<div class="mt-10">
+			<a href="/contact" class="ds-btn ds-btn-gold">Book an appointment <ArrowRight class="size-4" /></a>
 		</div>
-	</div>
-	<div class="mx-auto max-w-4xl px-6 text-center">
-		<a
-			href="/contact"
-			class="z-10 mt-8 rounded-full bg-black px-8 py-3 text-center text-sm font-semibold text-white hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-		>
-			Book an appointment
-			<ArrowRight class="ml-2 inline h-4 w-4" />
-		</a>
-	</div>
-</section>
+	</section>
 
-<!-- Services Section -->
-<section id="services" class="bg-black py-20">
-	<div class="mx-auto max-w-7xl px-6">
-		<div class="text-center">
-			<h2 class="font-heading text-4xl font-semibold text-white sm:text-5xl">Our Services</h2>
-			<p class="mx-auto mt-6 max-w-3xl text-lg text-gray-300">
-				Comprehensive maintenance solutions for all your property needs
-			</p>
-		</div>
+	<!-- Services -->
+	<section id="services" class="scroll-mt-24 bg-ink-900 py-24 sm:py-32">
+		<div class="mx-auto max-w-7xl px-6 lg:px-10">
+			<SectionHeader eyebrow="What we do">
+				{#snippet title()}Our services{/snippet}
+				{#snippet aside()}<p>Comprehensive maintenance solutions for all your property needs</p>{/snippet}
+			</SectionHeader>
 
-		<div class="mx-auto mt-16 max-w-7xl">
-			<Tabs.Root bind:value={activeTab} class="w-full ">
-				<div class="w-full overflow-auto lg:overflow-hidden">
-					<Tabs.List class="mx-auto grid w-xl  grid-cols-4 overflow-auto rounded-full bg-zinc-800">
-						<Tabs.Trigger
-							value="all"
-							class="rounded-full text-white data-[state=active]:bg-[#FFC640] data-[state=active]:text-black"
-						>
-							<Shield class="mr-2 h-4 w-4" />
-							All
-						</Tabs.Trigger>
-						<Tabs.Trigger
-							value="roofing"
-							class="rounded-full text-white data-[state=active]:bg-[#FFC640] data-[state=active]:text-black"
-						>
-							<Home class="mr-2 h-4 w-4" />
-							Roofing
-						</Tabs.Trigger>
-						<Tabs.Trigger
-							value="electrical"
-							class="rounded-full text-white data-[state=active]:bg-[#FFC640] data-[state=active]:text-black"
-						>
-							<Zap class="mr-2 h-4 w-4" />
-							Electrical
-						</Tabs.Trigger>
-						<Tabs.Trigger
-							value="heatpumps"
-							class="rounded-full text-white data-[state=active]:bg-[#FFC640] data-[state=active]:text-black"
-						>
-							<Wrench class="mr-2 h-4 w-4" />
-							Heat Pumps
-						</Tabs.Trigger>
-					</Tabs.List>
-				</div>
-				<Tabs.Content value="all" class="mt-20 lg:mt-12">
-					{#if activeTab === 'all'}
-						<div
-							in:fade={{ duration: 200, delay: 100 }}
-							out:fade={{ duration: 100 }}
-							class="min-h-[200px]"
-						>
-							<Carousel.Root opts={{ align: 'start', loop: true }} class="w-full">
-								<Carousel.Content class="min-h-[200px]">
-									{#each Object.entries(serviceCategories) as [categoryKey, category]}
-										{#each category.items as item}
-											<Carousel.Item class="flex md:basis-1/2 lg:basis-1/3">
-												<div class="mx-auto flex h-full max-w-xl justify-center">
-													<dl class="grid w-full grid-cols-1 gap-y-8">
-														<div class="flex flex-col">
-															<dt class="font-heading flex items-center gap-x-3 text-lg text-white">
-																<svelte:component
-																	this={item.icon}
-																	class="h-5 w-5 flex-none text-[#FFC640]"
-																/>
-																{item.name}
-															</dt>
-															<dd class="mt-4 flex flex-col text-base text-white">
-																<p>{item.description}</p>
-																<p class="mt-2 text-sm text-[#FFC640]">{category.title}</p>
-															</dd>
-														</div>
-													</dl>
-												</div>
-											</Carousel.Item>
-										{/each}
-									{/each}
-									<!-- Energy Audit - Only in All tab -->
-									<Carousel.Item class="flex md:basis-1/2 lg:basis-1/3">
-										<div class="mx-auto flex h-full max-w-xl justify-center">
-											<dl class="grid w-full grid-cols-1 gap-y-8">
-												<div class="flex flex-col">
-													<dt class="font-heading flex items-center gap-x-3 text-lg text-white">
-														<BarChart3 class="h-5 w-5 flex-none text-[#FFC640]" />
-														Professional Energy Assessment
-													</dt>
-													<dd class="mt-4 flex flex-col text-base text-white">
-														<p>
-															Our experts assess your property's energy use and provide practical
-															recommendations to cut costs and boost efficiency.
-														</p>
-														<p class="mt-2 text-sm text-[#FFC640]">Energy Services</p>
-													</dd>
-												</div>
-											</dl>
-										</div>
-									</Carousel.Item>
-								</Carousel.Content>
-								<div class="mt-8 flex items-center justify-center gap-2">
-									<Carousel.Previous
-										class="-top-12 right-14 left-auto border border-[#FFC640] bg-[#FFC640] text-black hover:bg-[#FFD700] hover:text-black sm:top-1/2 sm:right-auto sm:-left-12 sm:-translate-y-1/2"
-									/>
-									<Carousel.Next
-										class="-top-12 right-4 border border-[#FFC640] bg-[#FFC640] text-black hover:bg-[#FFD700] hover:text-black sm:top-1/2 sm:-right-12 sm:left-auto sm:-translate-y-1/2"
-									/>
-								</div>
-							</Carousel.Root>
-						</div>
-					{/if}
-				</Tabs.Content>
-
-				{#each Object.entries(serviceCategories) as [key, category]}
-					<Tabs.Content value={key} class="mt-20 lg:mt-12">
-						{#if activeTab === key}
-							<div
-								in:fade={{ duration: 200, delay: 100 }}
-								out:fade={{ duration: 100 }}
-								class="min-h-[200px]"
-							>
-								<Carousel.Root opts={{ align: 'start', loop: true }} class="w-full">
-									<Carousel.Content class="min-h-[200px]">
-										{#each category.items as item}
-											<Carousel.Item class="flex md:basis-1/2 lg:basis-1/3">
-												<div class="mx-auto flex h-full max-w-xl justify-center">
-													<dl class="grid w-full grid-cols-1 gap-y-8">
-														<div class="flex flex-col">
-															<dt class="font-heading flex items-center gap-x-3 text-lg text-white">
-																<svelte:component
-																	this={item.icon}
-																	class="h-5 w-5 flex-none text-[#FFC640]"
-																/>
-																{item.name}
-															</dt>
-															<dd class="mt-4 flex flex-col text-base text-white">
-																<p>{item.description}</p>
-															</dd>
-														</div>
-													</dl>
-												</div>
-											</Carousel.Item>
-										{/each}
-									</Carousel.Content>
-									<div class="mt-8 flex items-center justify-center gap-2">
-										<Carousel.Previous
-											class="-top-12 right-14 left-auto border border-[#FFC640] bg-[#FFC640] text-black hover:bg-[#FFD700] hover:text-black sm:top-1/2 sm:right-auto sm:-left-12 sm:-translate-y-1/2"
-										/>
-										<Carousel.Next
-											class="-top-12 right-4 border border-[#FFC640] bg-[#FFC640] text-black hover:bg-[#FFD700] hover:text-black sm:top-1/2 sm:-right-12 sm:left-auto sm:-translate-y-1/2"
-										/>
-									</div>
-								</Carousel.Root>
-							</div>
-						{/if}
-					</Tabs.Content>
-				{/each}
-			</Tabs.Root>
-			<div class="mx-auto flex max-w-7xl items-center justify-center px-4"><ContactDialog /></div>
-		</div>
-	</div>
-</section>
-
-<div class="bg-white py-24">
-	<div class="mx-auto max-w-7xl px-6 lg:px-8">
-		<div
-			class="mx-auto grid max-w-lg grid-cols-2 items-center gap-x-8 gap-y-12 sm:max-w-xl sm:grid-cols-6 sm:gap-x-10 sm:gap-y-14 lg:mx-0 lg:max-w-none lg:grid-cols-5"
-		>
-			<enhanced:img
-				class="col-span-1 max-h-20 w-full object-contain sm:col-start-auto lg:col-span-1"
-				src="/src/lib/assets/images/logos/tindo.png"
-				alt="Tindo"
-			/>
-			<enhanced:img
-				class="col-span-1 max-h-20 w-full object-contain sm:col-start-auto lg:col-span-1"
-				src="/src/lib/assets/images/logos/sungrow.jpg"
-				alt="Sungrow"
-			/>
-			<enhanced:img
-				class="col-span-1 max-h-20 w-full object-contain sm:col-start-auto lg:col-span-1"
-				src="/src/lib/assets/images/logos/fronius.jpg"
-				alt="Fronius"
-			/>
-			<enhanced:img
-				class="col-span-1 max-h-20 w-full object-contain sm:col-start-auto lg:col-span-1"
-				src="/src/lib/assets/images/logos/sma.png"
-				alt="SMA"
-			/>
-			<enhanced:img
-				class="col-span-2 mx-auto max-h-20 w-full max-w-[50%] object-contain sm:col-span-1 sm:col-start-auto sm:max-w-none lg:col-span-1"
-				src="/src/lib/assets/images/logos/trina.png"
-				alt="Trina"
-			/>
-		</div>
-	</div>
-</div>
-<!-- Why Choose Us Section -->
-<!-- <section class="bg-[#236EA4] py-20">
-	<div class="mx-auto max-w-7xl px-6">
-		<div class="text-center">
-			<h2 class="font-heading text-4xl font-semibold text-white sm:text-5xl">
-				Why Choose Maximum Solar?
-			</h2>
-		</div>
-
-		<div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-			{#each whyChooseUs as item}
-				<div class="text-center">
-					<div
-						class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FFC640] p-4"
+			<div
+				class="mt-10 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white/6 p-1.5"
+				role="tablist"
+				aria-label="Filter services"
+			>
+				{#each tabs as tab (tab.value)}
+					<button
+						type="button"
+						role="tab"
+						aria-selected={activeTab === tab.value}
+						onclick={() => (activeTab = tab.value)}
+						class="flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition {activeTab ===
+						tab.value
+							? 'bg-gold-gradient text-[#1f1400]'
+							: 'text-zinc-300 hover:bg-white/8 hover:text-white'}"
 					>
-						<CheckCircle class="h-8 w-8 text-black" />
-					</div>
-					<h3 class="font-heading mt-6 text-xl font-semibold text-white">
-						{item.title}
-					</h3>
-					<p class="mt-4 text-white/90">
-						{item.description}
-					</p>
-				</div>
-			{/each}
-		</div>
-	</div>
-</section>
--->
-
-<!-- Before and After Section -->
-<!-- <section class="py-20">
-	<div class="mx-auto max-w-screen-2xl px-6">
-		<div class="text-center">
-			<h2 class="font-heading text-4xl font-semibold text-black sm:text-5xl">Before & After</h2>
-			<p class="mx-auto mt-6 max-w-3xl text-lg text-gray-700">
-				See the difference our maintenance services make
-			</p>
-		</div>
-
-		<div class="mt-16 grid gap-12 lg:grid-cols-2">
-			<div class="text-center">
-				<h3 class="font-heading mb-6 text-2xl font-semibold text-black">Before Maintenance</h3>
-				<div class="aspect-[4/3] w-full overflow-hidden rounded-lg">
-					<enhanced:img
-						class="h-full w-full object-cover"
-						src="/src/lib/assets/images/installations/installation1.jpeg"
-						sizes="(min-width: 1024px) 50vw, 100vw"
-						alt="Property before maintenance work"
-					/>
-				</div>
-				<p class="mt-4 text-gray-600">Worn roof requiring maintenance and upgrades</p>
+						<tab.icon class="size-4" />
+						{tab.label}
+					</button>
+				{/each}
 			</div>
-			<div class="text-center">
-				<h3 class="font-heading mb-6 text-2xl font-semibold text-black">After Maintenance</h3>
-				<div class="aspect-[4/3] w-full overflow-hidden rounded-lg">
-					<enhanced:img
-						class="h-full w-full object-cover"
-						src="/src/lib/assets/images/installations/installation2.jpeg"
-						sizes="(min-width: 1024px) 50vw, 100vw"
-						alt="Property after maintenance work completed"
-					/>
-				</div>
-				<p class="mt-4 text-gray-600">Fully restored with solar installation ready</p>
-			</div>
-		</div>
-	</div>
-</section> -->
 
-<!-- Local Expertise Section -->
-<section class="py-20">
-	<div class="mx-auto max-w-4xl px-6 text-center">
-		<h2 class="font-heading text-4xl font-semibold text-black sm:text-5xl">Local Expertise</h2>
-		<p class="mt-6 text-lg text-gray-700">
-			Maximum Solar is 100% Tasmanian owned and operated. We're proud to have served thousands of
-			homes and businesses across the state, earning a reputation for quality, reliability, and
-			genuine local care.
-		</p>
-	</div>
-</section>
-
-<!-- FAQ Section -->
-<section id="faq" class="bg-black py-20">
-	<div class="mx-auto max-w-4xl px-6">
-		<div class="text-center">
-			<h2 class="font-heading text-4xl font-semibold text-white sm:text-5xl">
-				Frequently Asked Questions
-			</h2>
-			<p class="mt-6 text-lg text-white/90">
-				Get answers to common questions about our maintenance services
-			</p>
-		</div>
-
-		{#each faqSections as section}
-			<div class="mt-12">
-				<Accordion.Root type="single" class="w-full">
-					{#each section.items as item}
-						<Accordion.Item class="border-b border-white/20">
-							<Accordion.Trigger
-								class="font-heading w-full py-6 text-left text-xl font-bold text-white lg:text-2xl"
-							>
-								{item.question}
-							</Accordion.Trigger>
-							<Accordion.Content class="w-full py-2 pl-4 text-left">
-								{@html item.answer}
-							</Accordion.Content>
-						</Accordion.Item>
+			{#key activeTab}
+				<div
+					class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4"
+					in:fade={{ duration: 200 }}
+				>
+					{#each visible as s (s.name)}
+						<div class="ds-card flex flex-col p-6 sm:p-8">
+							<span class="ds-chip ds-chip-gold"><s.icon class="size-5" /></span>
+							<h3 class="ds-h3 mt-8 text-white">{s.name}</h3>
+							<p class="mt-2 flex-1 text-sm leading-6 text-zinc-400">{s.description}</p>
+							{#if activeTab === 'all'}
+								<p class="mt-5 text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase">
+									{categoryLabels[s.category]}
+								</p>
+							{/if}
+						</div>
 					{/each}
-				</Accordion.Root>
-			</div>
-		{/each}
-	</div>
-</section>
+				</div>
+			{/key}
 
-<!-- Call to Action Section -->
-<section id="contact" class="relative py-20">
-	<enhanced:img
-		src="/src/lib/assets/images/hero.jpg"
-		alt="Solar panels in Tasmania"
-		class="absolute inset-0 h-full w-full object-cover"
-	/>
-	<div class="mx-auto max-w-4xl px-6 text-center">
-		<h2 class="font-heading text-4xl font-semibold text-black sm:text-5xl">
-			Book Your Free Consultation
-		</h2>
-		<p class="mt-6 text-lg text-black">
-			Ready to protect your property and save on energy? Contact Maximum Solar's Maintenance
-			Division for a no-obligation consultation or roof assessment.
-		</p>
-		<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-			<a
-				href="/contact"
-				class="inline-flex items-center justify-center rounded-full bg-black px-8 py-4 text-lg font-semibold text-white transition hover:bg-gray-800"
-			>
-				Book Now
-				<ArrowRight class="ml-2 h-5 w-5" />
-			</a>
-			<a
-				href="tel:1300457542"
-				class="inline-flex items-center justify-center rounded-full border-2 border-black bg-transparent px-8 py-4 text-lg font-semibold text-black transition hover:bg-black hover:text-white"
-			>
-				Call 1300 457 542
-			</a>
+			<div class="mt-12">
+				<ContactDialog variant="gold" />
+			</div>
 		</div>
+	</section>
+
+	<!-- Brands + local expertise -->
+	<div class="px-2 pt-2 sm:px-3">
+		<section class="ds-light px-4 py-20 sm:px-8 sm:py-24">
+			<div class="mx-auto max-w-6xl">
+				<div class="grid grid-cols-2 items-center gap-x-10 gap-y-8 sm:grid-cols-5">
+					{#each brands as b, i (b.alt)}
+						<div use:reveal={stagger(i)}>
+							<enhanced:img
+								src={b.src}
+								alt={b.alt}
+								sizes="160px"
+								class="mx-auto max-h-14 w-auto object-contain opacity-75 mix-blend-multiply grayscale transition hover:opacity-100 hover:grayscale-0"
+							/>
+						</div>
+					{/each}
+				</div>
+				<div class="mt-20 border-t border-black/10 pt-16">
+					<SectionHeader eyebrow="100% Tasmanian" tone="light" layout="center">
+						{#snippet title()}Local expertise{/snippet}
+						{#snippet aside()}
+							<p>
+								Maximum Solar is 100% Tasmanian owned and operated. We're proud to have served
+								thousands of homes and businesses across the state, earning a reputation for quality,
+								reliability, and genuine local care.
+							</p>
+						{/snippet}
+					</SectionHeader>
+				</div>
+			</div>
+		</section>
 	</div>
-</section>
+
+	<FaqSection
+		items={faqs}
+		subtitle="Get answers to common questions about our maintenance services"
+	/>
+
+	<QuoteBand
+		id="contact"
+		titleLead="Book your free"
+		titleGold="consultation"
+		lede="Ready to protect your property and save on energy? Contact Maximum Solar's Maintenance Division for a no-obligation consultation or roof assessment."
+		ctaLabel="Book now"
+	/>
+</div>

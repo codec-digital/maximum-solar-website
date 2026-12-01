@@ -163,24 +163,26 @@
 	description="Find out how much you could save with solar in Tasmania. Get a personalised estimate based on your home's energy usage — free, instant, no obligation."
 />
 
-<main class="min-h-screen bg-black py-16">
+<main class="ds relative isolate min-h-screen overflow-x-clip py-16">
+	<div class="ds-dots pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem] opacity-60"></div>
 	<div
 		class="mx-auto px-4 sm:px-6 {resultsVisible
 			? 'max-w-7xl'
 			: 'max-w-2xl'} transition-all duration-500"
 	>
 		<!-- Brand header -->
-		<div class="mb-10 pt-24 text-center lg:pt-48">
-			<h1 class="font-heading mt-3 text-3xl font-bold text-white md:text-6xl">
-				Solar Savings Calculator
+		<div class="mb-10 pt-24 text-center lg:pt-32">
+			<p class="ds-eyebrow">Savings calculator</p>
+			<h1 class="ds-h1 mt-6 text-white">
+				Solar Savings <span class="ds-text-gold">Calculator</span>
 			</h1>
-			<p class="mt-2 text-zinc-400">
+			<p class="ds-lead mx-auto mt-4 max-w-xl text-zinc-400">
 				Get a personalised estimate for your Tasmanian home. Free, instant, no obligation.
 			</p>
 		</div>
 
 		<!-- Main card -->
-		<div id="calculator-card" class="rounded-2xl bg-zinc-900 p-6 ring-1 ring-white/10 sm:p-8">
+		<div id="calculator-card" class="ds-card rounded-panel p-6 sm:p-10">
 			{#if resultsVisible && resultsStore.result}
 				<ResultsDashboard
 					result={resultsStore.result}
@@ -226,7 +228,7 @@
 		<!-- Footer disclaimer -->
 		{#if !resultsVisible && !quizState.exitType}
 			<p class="mt-6 text-center text-xs text-zinc-600">
-				All figures are estimates only. Tasmanian-specific data. Calculations run locally — your
+				All figures are estimates only. Tasmanian-specific data. Calculations run locally, your
 				information is never shared until you choose to submit.
 			</p>
 		{/if}

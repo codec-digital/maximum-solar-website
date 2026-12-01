@@ -1,21 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './lib/design-system/ds.css';
 @custom-variant dark (&:is(.dark *));
 
 :root {
-	--radius: 0.625rem;
+	/* shadcn tokens, mapped to the brand (see docs/redesign-plan.md §6).
+	   The light page background stays until each page moves to the dark .ds layout. */
+	--radius: 1rem;
 	--background: oklch(1 0 0);
 	--foreground: oklch(0.145 0 0);
 	--card: oklch(1 0 0);
 	--card-foreground: oklch(0.145 0 0);
 	--popover: oklch(1 0 0);
 	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
+	--primary: #ffc640;
+	--primary-foreground: #1f1400;
+	--secondary: #0a0a0b;
+	--secondary-foreground: #ffffff;
 	--muted: oklch(0.97 0 0);
 	--muted-foreground: oklch(0.556 0 0);
 	--accent: oklch(0.97 0 0);
@@ -23,7 +26,7 @@
 	--destructive: oklch(0.577 0.245 27.325);
 	--border: oklch(0.922 0 0);
 	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
+	--ring: #ffc640;
 	--chart-1: oklch(0.646 0.222 41.116);
 	--chart-2: oklch(0.6 0.118 184.704);
 	--chart-3: oklch(0.398 0.07 227.392);
@@ -40,24 +43,24 @@
 }
 
 .dark {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.205 0 0);
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.269 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-	--secondary: oklch(0.269 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.371 0 0);
-	--accent-foreground: oklch(0.985 0 0);
+	--background: #0a0a0b;
+	--foreground: #f4f4f5;
+	--card: #161618;
+	--card-foreground: #f4f4f5;
+	--popover: #161618;
+	--popover-foreground: #f4f4f5;
+	--primary: #ffc640;
+	--primary-foreground: #1f1400;
+	--secondary: #1c1c1f;
+	--secondary-foreground: #ffffff;
+	--muted: #1c1c1f;
+	--muted-foreground: #a1a1aa;
+	--accent: #2a2a2e;
+	--accent-foreground: #ffffff;
 	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
+	--border: rgb(255 255 255 / 8%);
+	--input: rgb(255 255 255 / 10%);
+	--ring: #ffc640;
 	--chart-1: oklch(0.488 0.243 264.376);
 	--chart-2: oklch(0.696 0.17 162.48);
 	--chart-3: oklch(0.769 0.188 70.08);
@@ -109,6 +112,40 @@
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-ring: var(--sidebar-ring);
+
+	/* ---- Brand tokens (values live in ds.css) ---- */
+	--color-gold-50: var(--ds-gold-50);
+	--color-gold-100: var(--ds-gold-100);
+	--color-gold-200: var(--ds-gold-200);
+	--color-gold-300: var(--ds-gold-300);
+	--color-gold-400: var(--ds-gold-400);
+	--color-gold-500: var(--ds-gold-500);
+	--color-gold-600: var(--ds-gold-600);
+	--color-gold-700: var(--ds-gold-700);
+	--color-ink-950: var(--ds-ink-950);
+	--color-ink-900: var(--ds-ink-900);
+	--color-ink-850: var(--ds-ink-850);
+	--color-ink-800: var(--ds-ink-800);
+	--color-ink-700: var(--ds-ink-700);
+	--color-ink-600: var(--ds-ink-600);
+	--color-paper: var(--ds-paper);
+	--color-paper-2: var(--ds-paper-2);
+
+	/* Four-step radius scale: rounded-inner / -card / -panel / -control */
+	--radius-inner: var(--ds-radius-inner);
+	--radius-card: var(--ds-radius-card);
+	--radius-panel: var(--ds-radius-panel);
+	--radius-control: var(--ds-radius-control);
+
+	/* Hover glow for gold elements: hover:shadow-glow-gold */
+	--shadow-glow-gold: 0 0 28px -4px rgb(255 198 64 / 0.55);
+	--shadow-glow-soft: 0 0 24px -6px rgb(255 198 64 / 0.4);
+}
+
+/* Flat gold gradient fill (buttons, card icons, accents). Runs across the element. */
+@utility bg-gold-gradient {
+	background-color: var(--ds-gold-400);
+	background-image: var(--ds-gold-gradient);
 }
 
 @layer base {
@@ -123,7 +160,7 @@
 
 @theme {
 	--font-heading: 'Anton', sans-serif;
-	--font-sans: 'Open sans', sans-serif;
+	--font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
 }
 
 .prose h1 {

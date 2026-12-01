@@ -5,7 +5,7 @@
 	let open = $state(false);
 </script>
 
-<div class="rounded-xl border border-zinc-800 bg-zinc-900/50">
+<div class="rounded-inner bg-white/4">
 	<button
 		onclick={() => (open = !open)}
 		class="flex w-full items-center justify-between px-5 py-4 text-left"

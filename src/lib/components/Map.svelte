@@ -66,23 +66,23 @@
 				/** @param {(typeof offices)[number]} office */
 				const popupContent = ({ name, address, lat, lng }) => `
           <div class="p-3 min-w-[200px]">
-            <h3 class="font-bold text-lg mb-2 text-gray-800">${name}</h3>
+            <h3 class="font-bold text-lg mb-2 text-zinc-800">${name}</h3>
             <div class="space-y-2 text-sm">
               <div class="flex items-start">
-                <svg class="w-4 h-4 mt-0.5 mr-2 text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 mt-0.5 mr-2 text-zinc-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
-                <span class="text-gray-700">${address}</span>
+                <span class="text-zinc-700">${address}</span>
               </div>
               <div class="flex items-center">
-                <svg class="w-4 h-4 mr-2 text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 mr-2 text-zinc-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                 </svg>
                 <a href="tel:1300457542" class="text-blue-600 hover:text-blue-800">${phone}</a>
               </div>
               <div class="flex items-center">
-                <svg class="w-4 h-4 mr-2 text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 mr-2 text-zinc-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                 </svg>
                 <a href="mailto:${email}" class="text-blue-600 hover:text-blue-800">${email}</a>
@@ -136,18 +136,18 @@
 <!-- Map Container -->
 <div
 	bind:this={mapContainer}
-	class="h-96 w-full rounded-lg border border-gray-200 shadow-lg lg:h-full"
+	class="h-96 w-full rounded-card lg:h-full"
 	aria-label="Interactive map showing Maximum Solar office locations"
 ></div>
 
 <!-- Map Loading Fallback -->
 {#if !browser}
 	<div
-		class="flex h-96 w-full items-center justify-center rounded-lg border border-gray-200 bg-gray-100 shadow-lg"
+		class="flex h-96 w-full items-center justify-center rounded-card bg-ink-850"
 	>
 		<div class="text-center">
 			<svg
-				class="mx-auto mb-4 h-12 w-12 text-gray-400"
+				class="mx-auto mb-4 h-12 w-12 text-zinc-400"
 				fill="none"
 				stroke="currentColor"
 				viewBox="0 0 24 24"
@@ -165,7 +165,7 @@
 					d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
 				></path>
 			</svg>
-			<p class="text-gray-600">Loading interactive map...</p>
+			<p class="text-zinc-600">Loading interactive map...</p>
 		</div>
 	</div>
 {/if}

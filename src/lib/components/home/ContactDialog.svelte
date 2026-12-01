@@ -18,6 +18,17 @@
 	const logApiResponse = (url: string, response: any) =>
 		console.log('API Response:', url, response);
 
+	/** 'gold' = redesigned primary button (homepage); 'light' = the original white button. */
+	export let variant: 'gold' | 'light' = 'light';
+	/** Trigger text (defaults to the original wording). */
+	export let label = 'Get Your Free Quote';
+	/** Size of the gold trigger. */
+	export let size: 'md' | 'lg' = 'lg';
+	$: triggerClass =
+		variant === 'gold'
+			? `ds-btn ds-btn-gold ${size === 'lg' ? 'ds-btn-lg' : ''}`
+			: 'all inline-block rounded-full bg-white px-8 py-4 text-base font-bold text-black transition hover:bg-white/80 sm:text-lg';
+
 	let open = false;
 	const isDesktop = new MediaQuery('(min-width: 768px)');
 
@@ -142,18 +153,16 @@
 {#if isDesktop.current}
 	<Dialog.Root bind:open>
 		<Dialog.Trigger>
-			<button
-				class="all rounded-full bg-white px-8 py-4 text-base font-bold text-black transition hover:bg-white/80 sm:text-lg"
-			>
-				Get Your Free Quote <ArrowRight class="ml-2 inline h-5 w-5" />
-			</button>
+			<span class={triggerClass}>
+				{label} <ArrowRight class="{variant === 'gold' ? 'size-5' : 'ml-2 inline h-5 w-5'}" />
+			</span>
 		</Dialog.Trigger>
-		<Dialog.Content class="dark bg-black sm:max-w-[550px]">
+		<Dialog.Content class="dark bg-ink-900 sm:max-w-[550px]">
 			<Dialog.Header>
 				<h2 class="font-heading text-3xl font-semibold tracking-tight text-white">
 					Switch to solar at no upfront cost
 				</h2>
-				<Dialog.Description class="mt-2 text-lg/8 text-gray-300">
+				<Dialog.Description class="mt-2 text-lg/8 text-zinc-300">
 					Find out how much you could save with a solar-powered solution.
 				</Dialog.Description>
 			</Dialog.Header>
@@ -175,7 +184,7 @@
 						<Alert.Root class="mb-4 bg-red-50/10 text-white">
 							<AlertTriangle class="h-4 w-4 text-red-400" />
 							<Alert.Title class="text-white">Submission Error</Alert.Title>
-							<Alert.Description class="text-gray-300">
+							<Alert.Description class="text-zinc-300">
 								{errorMessage}
 							</Alert.Description>
 						</Alert.Root>
@@ -190,7 +199,7 @@
 								autocomplete="name"
 								bind:value={formData.name}
 								required
-								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 							/>
 						</div>
 					</div>
@@ -204,14 +213,14 @@
 								autocomplete="email"
 								bind:value={formData.email}
 								required
-								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 							/>
 						</div>
 					</div>
 					<div class="grid gap-2">
 						<div class="flex justify-between text-sm/6">
 							<Label for="phone-number" class="font-semibold text-white">Phone number</Label>
-							<p class="text-gray-400">Required</p>
+							<p class="text-zinc-400">Required</p>
 						</div>
 						<div class="mt-2.5">
 							<input
@@ -221,7 +230,7 @@
 								autocomplete="tel"
 								bind:value={formData.phone}
 								required
-								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 							/>
 						</div>
 					</div>
@@ -235,7 +244,7 @@
 								name="postcode"
 								autocomplete="postal-code"
 								bind:value={formData.postCode}
-								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 							/>
 						</div>
 					</div>
@@ -248,7 +257,7 @@
 								id="preferred-contact"
 								name="preferred-contact"
 								bind:value={formData.preferredContact}
-								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+								class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 							>
 								<option value="Either">Either</option>
 								<option value="Phone">Phone</option>
@@ -259,7 +268,7 @@
 					<div class="grid gap-2">
 						<div class="flex justify-between text-sm/6">
 							<Label for="message" class="font-semibold text-white">Message</Label>
-							<p class="text-gray-400">Max 500 characters</p>
+							<p class="text-zinc-400">Max 500 characters</p>
 						</div>
 						<div class="mt-2.5">
 							<textarea
@@ -268,7 +277,7 @@
 								rows="4"
 								bind:value={formData.message}
 								placeholder="Tell us about your property and any specific requirements"
-								class="block w-full rounded-lg bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+								class="block w-full rounded-card bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 							></textarea>
 						</div>
 					</div>
@@ -276,7 +285,7 @@
 						{#if !loading}
 							<button
 								type="submit"
-								class="rounded-full bg-white px-8 py-3 text-center text-sm font-semibold text-black shadow-sm hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC640]"
+								class="rounded-full bg-white px-8 py-3 text-center text-sm font-semibold text-black shadow-sm hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
 							>
 								Get Your Free Solar Quote
 								<ArrowRight class="ml-2 inline h-4 w-4" />
@@ -295,10 +304,10 @@
 				</form>
 			{:else}
 				<div in:fly={{ y: 20, duration: 300 }}>
-					<Alert.Root class="border-[#FFC640] bg-green-50/10 text-white">
-						<CheckCircle class="h-4 w-4 fill-[#FFC640] text-[#FFC640]" />
+					<Alert.Root class="border-gold-400 bg-green-50/10 text-white">
+						<CheckCircle class="h-4 w-4 fill-gold-400 text-gold-400" />
 						<Alert.Title class="text-white">Your request has been received!</Alert.Title>
-						<Alert.Description class="text-gray-300">
+						<Alert.Description class="text-zinc-300">
 							Thank you for your interest. A member of our team will get back to you shortly with a
 							free solar quote.
 						</Alert.Description>
@@ -306,7 +315,7 @@
 					<div class="mt-6 flex justify-center">
 						<button
 							on:click={closeAndReset}
-							class="rounded-full bg-white px-8 py-3 text-center text-sm font-semibold text-black shadow-sm hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC640]"
+							class="rounded-full bg-white px-8 py-3 text-center text-sm font-semibold text-black shadow-sm hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
 						>
 							Close
 						</button>
@@ -317,7 +326,7 @@
 			{#if !submitted}
 				<Dialog.Footer class="mt-4">
 					<Dialog.Close
-						class="dark border-white/10 text-gray-400 transition hover:border-white/30 hover:bg-black/50 hover:text-white"
+						class="dark border-white/10 text-zinc-400 transition hover:border-white/30 hover:bg-black/50 hover:text-white"
 					>
 						Cancel
 					</Dialog.Close>
@@ -328,19 +337,17 @@
 {:else}
 	<Drawer.Root bind:open>
 		<Drawer.Trigger>
-			<button
-				class="all rounded-full bg-white px-8 py-4 text-base font-bold text-black transition hover:bg-white/80 sm:text-lg"
-			>
-				Get Your Free Quote <ArrowRight class="ml-2 inline h-5 w-5" />
-			</button>
+			<span class={triggerClass}>
+				{label} <ArrowRight class="{variant === 'gold' ? 'size-5' : 'ml-2 inline h-5 w-5'}" />
+			</span>
 		</Drawer.Trigger>
-		<Drawer.Content class="dark flex h-[80vh] flex-col  bg-black">
+		<Drawer.Content class="dark flex h-[80vh] flex-col bg-ink-900">
 			<div class="h-full overflow-auto">
 				<Drawer.Header class="text-center">
 					<h2 class="font-heading text-3xl font-semibold tracking-tight text-white">
 						Switch to solar at no upfront cost
 					</h2>
-					<Drawer.Description class="mt-2 text-lg/8 text-gray-300">
+					<Drawer.Description class="mt-2 text-lg/8 text-zinc-300">
 						Find out how much you could save with a solar-powered solution.
 					</Drawer.Description>
 				</Drawer.Header>
@@ -362,7 +369,7 @@
 							<Alert.Root class="mb-4 bg-red-50/10 text-white">
 								<AlertTriangle class="h-4 w-4 text-red-400" />
 								<Alert.Title class="text-white">Submission Error</Alert.Title>
-								<Alert.Description class="text-gray-300">
+								<Alert.Description class="text-zinc-300">
 									{errorMessage}
 								</Alert.Description>
 							</Alert.Root>
@@ -379,7 +386,7 @@
 									autocomplete="name"
 									bind:value={formData.name}
 									required
-									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 								/>
 							</div>
 						</div>
@@ -393,7 +400,7 @@
 									autocomplete="email"
 									bind:value={formData.email}
 									required
-									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 								/>
 							</div>
 						</div>
@@ -402,7 +409,7 @@
 								<Label for="mobile-phone-number" class="font-semibold text-white"
 									>Phone number</Label
 								>
-								<p class="text-gray-400">Required</p>
+								<p class="text-zinc-400">Required</p>
 							</div>
 							<div class="mt-2.5">
 								<input
@@ -412,7 +419,7 @@
 									autocomplete="tel"
 									bind:value={formData.phone}
 									required
-									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 								/>
 							</div>
 						</div>
@@ -427,7 +434,7 @@
 									name="postcode"
 									autocomplete="postal-code"
 									bind:value={formData.postCode}
-									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 								/>
 							</div>
 						</div>
@@ -440,7 +447,7 @@
 									id="mobile-preferred-contact"
 									name="preferred-contact"
 									bind:value={formData.preferredContact}
-									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+									class="block w-full rounded-full bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 								>
 									<option value="Either">Either</option>
 									<option value="Phone">Phone</option>
@@ -451,7 +458,7 @@
 						<div class="grid gap-2">
 							<div class="flex justify-between text-sm/6">
 								<Label for="mobile-message" class="font-semibold text-white">Message</Label>
-								<p class="text-gray-400">Max 500 characters</p>
+								<p class="text-zinc-400">Max 500 characters</p>
 							</div>
 							<div class="mt-2.5">
 								<textarea
@@ -460,7 +467,7 @@
 									rows="4"
 									bind:value={formData.message}
 									placeholder="Tell us about your property and any specific requirements"
-									class="block w-full rounded-lg bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-gray-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-[#FFC640]"
+									class="block w-full rounded-card bg-zinc-800 px-6 py-2 text-base text-white placeholder:text-zinc-500 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-gold-400"
 								></textarea>
 							</div>
 						</div>
@@ -468,7 +475,7 @@
 							{#if !loading}
 								<button
 									type="submit"
-									class="rounded-full bg-white px-8 py-3 text-center text-sm font-semibold text-black shadow-sm hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC640]"
+									class="rounded-full bg-white px-8 py-3 text-center text-sm font-semibold text-black shadow-sm hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
 								>
 									Get Your Free Solar Quote
 									<ArrowRight class="ml-2 inline h-4 w-4" />
@@ -487,10 +494,10 @@
 					</form>
 				{:else}
 					<div class="px-4" in:fly={{ y: 20, duration: 300 }}>
-						<Alert.Root class="border-[#FFC640] bg-green-50/10 text-white">
-							<CheckCircle class="h-4 w-4 fill-[#FFC640] text-[#FFC640]" />
+						<Alert.Root class="border-gold-400 bg-green-50/10 text-white">
+							<CheckCircle class="h-4 w-4 fill-gold-400 text-gold-400" />
 							<Alert.Title class="text-white">Your request has been received!</Alert.Title>
-							<Alert.Description class="text-gray-300">
+							<Alert.Description class="text-zinc-300">
 								Thank you for your interest. A member of our team will get back to you shortly with
 								a free solar quote.
 							</Alert.Description>
@@ -498,7 +505,7 @@
 						<div class="mt-6 flex justify-center">
 							<button
 								on:click={closeAndReset}
-								class="rounded-full bg-white px-8 py-3 text-center text-sm font-semibold text-black shadow-sm hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC640]"
+								class="rounded-full bg-white px-8 py-3 text-center text-sm font-semibold text-black shadow-sm hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
 							>
 								Close
 							</button>
@@ -509,7 +516,7 @@
 				{#if !submitted}
 					<Drawer.Footer class="flex justify-center pt-4">
 						<Drawer.Close
-							class="rounded-full border border-white/10 px-5 py-2 text-gray-400 transition hover:border-white/30 hover:bg-black/50 hover:text-white"
+							class="rounded-full border border-white/10 px-5 py-2 text-zinc-400 transition hover:border-white/30 hover:bg-black/50 hover:text-white"
 						>
 							Cancel
 						</Drawer.Close>

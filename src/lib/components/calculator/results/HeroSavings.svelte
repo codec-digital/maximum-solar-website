@@ -24,8 +24,7 @@
 
 <div
 	in:fade={{ duration: 400 }}
-	class="rounded-2xl px-8 py-12 text-center md:py-16"
-	style="background-color: #FFC640;"
+	class="rounded-card px-8 py-12 text-center md:py-16 bg-gold-gradient text-[#1f1400]"
 >
 	<p class="mb-2 text-sm font-semibold tracking-widest text-zinc-700 uppercase">
 		Your Estimated Annual Savings

@@ -1,101 +1,62 @@
-<script>
-	import { ArrowRight } from '@lucide/svelte';
-	import { onMount } from 'svelte';
+<script lang="ts">
+	import { Play } from '@lucide/svelte';
+	import { reveal, REVEAL } from '$lib/design-system/reveal';
 
-	// Props for customizing content
-	export let heading = '100% Tasmanian owned and operated.';
-	export let description =
-		'Maximum Solar is a mission driven company providing exceptional solar energy solutions to the people of Tasmania and Australia. Our services offer peace of mind, high quality installations aimed at helping you reduce both your bills and carbon footprint all in one. Get a quote today. ';
-	
-	export let videoSrc = '/videos/promo-video.mov';
+	let videoElement = $state<HTMLVideoElement>();
+	let started = $state(false);
 
-	let videoElement;
-	let loaded = false;
-
-	function handleAnchorClick(event) {
-		event.preventDefault();
-		const link = event.currentTarget;
-		const anchorId = new URL(link.href).hash.replace('#', '');
-		const anchor = document.getElementById(anchorId);
-		window.scrollTo({
-			top: anchor.offsetTop - 100,
-			behavior: 'smooth'
-		});
-	}
-
-	onMount(() => {
-		// Intersection Observer for lazy loading
-		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting && !loaded) {
-						videoElement.load();
-						loaded = true;
-						observer.unobserve(entry.target);
-					}
-				});
-			},
-			{ threshold: 0.1 }
-		);
-
-		observer.observe(videoElement);
-
-		return () => {
-			observer.disconnect();
-		};
-	});
-
-	function handleLoadedData() {
-		console.log('Video loaded and ready to play');
-	}
-
-	function handleError(e) {
-		console.error('Video loading error:', e);
+	function play() {
+		started = true;
+		videoElement?.play().catch(() => {});
 	}
 </script>
 
-<div id="about" class="mx-auto">
-	<div class="relative isolate overflow-hidden bg-black px-6 py-24 text-center shadow-2xl sm:px-16">
-		<h2 class="font-heading text-4xl font-semibold text-balance text-white sm:text-5xl">
-			{heading}
-		</h2>
-		<p class="mx-auto mt-6 max-w-xl text-lg/8 text-pretty text-white">
-			{description}
-		</p>
-		<div class="mt-10 flex flex-col items-center justify-center gap-x-6 gap-y-4 lg:flex-row">
-			<a
-				href="/residential-solar"
-				class="all rounded-full bg-[#FFC640] px-8 py-4 text-base font-medium text-black transition hover:bg-[#FFC640]/80 sm:text-lg"
-			>
-				Residential Solar
-			</a>
-			<a
-				href="/commercial-solar"
-				class="all rounded-full bg-[#FFC640] px-8 py-4 text-base font-medium text-black transition hover:bg-[#FFC640]/80 sm:text-lg"
-			>
-				Commercial Solar
-			</a>
+<section id="about" class="relative scroll-mt-20 bg-ink-900 py-24 sm:py-32">
+	<div class="ds-dots pointer-events-none absolute inset-0 opacity-60"></div>
+	<div class="relative mx-auto max-w-7xl px-6 lg:px-10">
+		<div class="mx-auto max-w-3xl text-center" use:reveal>
+			<p class="ds-eyebrow">Locally owned</p>
+			<h2 class="ds-h2 mt-5 text-white">
+				100% Tasmanian <span class="ds-text-gold">owned and operated.</span>
+			</h2>
+			<p class="ds-lead mx-auto mt-6 max-w-2xl text-zinc-400">
+				A mission driven company providing exceptional solar energy solutions to the people of
+				Tasmania and Australia, with peace of mind and high quality installs that cut both your bills and
+				your carbon footprint.
+			</p>
 		</div>
 
-		<div class="mx-auto mt-12 max-w-7xl overflow-hidden rounded-xl">
-			<div class="relative aspect-video w-full bg-gray-800">
-				<div class="mx-auto mb-12 flex max-w-7xl items-center justify-center shadow-2xl lg:mb-20">
-					<video
-						bind:this={videoElement}
-						preload="metadata"
-						controls
-						loop
-						playsinline
-						on:loadeddata={handleLoadedData}
-						on:error={handleError}
-						class="w-full"
+		<div class="relative mx-auto mt-14 max-w-6xl" use:reveal={REVEAL.lede}>
+			<div class="ds-glow -inset-x-10 -inset-y-16 opacity-50"></div>
+			<div
+				class="relative aspect-video overflow-hidden rounded-panel bg-black shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)]"
+			>
+				<video
+					bind:this={videoElement}
+					src="/videos/home/promo-video.mp4"
+					poster="/videos/home/promo-poster.jpg"
+					preload="none"
+					playsinline
+					controls={started}
+					class="h-full w-full object-cover"
+				>
+					<track kind="captions" />
+				</video>
+				{#if !started}
+					<button
+						type="button"
+						onclick={play}
+						class="group absolute inset-0 grid place-items-center bg-black/30 transition hover:bg-black/20"
+						aria-label="Play video"
 					>
-						<source src={videoSrc} type="video/mp4" />
-						<track kind="captions" />
-						Your browser does not support the video tag.
-					</video>
-				</div>
+						<span
+							class="ds-btn ds-btn-gold !h-20 !w-20 !p-0 group-hover:shadow-[0_0_40px_-4px_rgb(255_198_64/0.6)] sm:!h-24 sm:!w-24"
+						>
+							<Play class="size-8 translate-x-0.5 fill-current" />
+						</span>
+					</button>
+				{/if}
 			</div>
 		</div>
 	</div>
-</div>
+</section>

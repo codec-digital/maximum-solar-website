@@ -1,34 +1,9 @@
-<script>
+<script lang="ts">
 	import Tp from '$lib/assets/TP.svelte';
-	import {
-		Carousel,
-		CarouselContent,
-		CarouselItem,
-		CarouselNext,
-		CarouselPrevious
-	} from '$lib/components/ui/carousel';
-	import {
-		Card,
-		CardContent,
-		CardDescription,
-		CardFooter,
-		CardHeader,
-		CardTitle
-	} from '$lib/components/ui/card';
-	import { ArrowRight, X, Star } from '@lucide/svelte';
+	import { Star } from '@lucide/svelte';
+	import { reveal, REVEAL } from '$lib/design-system/reveal';
 
-	function handleAnchorClick(event) {
-		event.preventDefault();
-		const link = event.currentTarget;
-		const anchorId = new URL(link.href).hash.replace('#', '');
-		const anchor = document.getElementById(anchorId);
-		window.scrollTo({
-			top: anchor.offsetTop - 100,
-			behavior: 'smooth'
-		});
-	}
-
-	let testimonials = [
+	const testimonials = [
 		{
 			name: 'Matthew Adams',
 			date: '13 January 2024',
@@ -86,79 +61,60 @@
 			rating: 5
 		}
 	];
+
+	// Two rows drifting in opposite directions; each row is doubled for a seamless loop.
+	const rows = [
+		{ items: testimonials.slice(0, 4), reverse: false, duration: 70 },
+		{ items: testimonials.slice(4), reverse: true, duration: 80 }
+	];
 </script>
 
-<!-- Testimonials Section -->
-<section class=" py-20">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="text-center">
-			<h2 class="font-heading mt-6 text-4xl text-balance sm:text-7xl">What our customers say</h2>
-			<p class="mx-auto mt-4 max-w-2xl pb-4 text-lg">
-				Join hundreds of satisfied Tasmanian homeowners who have transformed their energy future
-				with Maximum Solar.
-			</p>
+<section class="py-24 sm:py-32">
+	<div class="mx-auto max-w-3xl px-6 text-center" use:reveal>
+		<p class="ds-eyebrow">Reviews</p>
+		<h2 class="ds-h2 mt-5 text-white">What our customers say</h2>
+		<!-- Trustpilot wordmark is drawn in black; flip it to white on the dark page -->
+		<div class="mt-6 [&_path[fill='black']]:fill-white">
 			<Tp />
 		</div>
+	</div>
 
-		<div class="mt-24 lg:mt-12">
-			<div>
-				<Carousel opts={{ align: 'start', loop: true }}>
-					<CarouselContent class="-ml-4">
-						{#each testimonials as testimonial}
-							<CarouselItem class="pl-4 md:basis-1/3 lg:basis-1/3">
-								<Card
-									class="flex h-full flex-col rounded-none border-0 bg-[#FFC640]  transition-all"
-								>
-									<CardHeader class="pb-2 text-center">
-										<div class="flex justify-center">
-											{#each Array(5) as _, j}
-												<Star
-													class="h-5 w-5 {j < testimonial.rating
-														? 'fill-black text-black'
-														: 'fill-gray-200 text-gray-200'}"
-												/>
-											{/each}
-										</div>
-										<CardTitle class="mt-3 h-8 text-xl text-black">{testimonial.headline}</CardTitle
-										>
-									</CardHeader>
-									<CardContent class="flex-1 text-center">
-										<div class="h-40 overflow-y-auto pr-1">
-											<p class="text-black/80">{testimonial.text}</p>
-										</div>
-									</CardContent>
-									<CardFooter class="mt-auto pt-4">
-										<div class="flex w-full items-center justify-center text-center">
-											<div>
-												<p class="font-semibold text-black">{testimonial.name}</p>
-												<p class="text-sm text-black/70">{testimonial.date}</p>
-											</div>
-										</div>
-									</CardFooter>
-								</Card>
-							</CarouselItem>
-						{/each}
-					</CarouselContent>
-					<div class="mt-8 flex items-center justify-center gap-2">
-						<CarouselPrevious
-							class="-top-12 right-14 left-auto border border-black bg-black text-white hover:bg-black/80 hover:text-white sm:top-1/2 sm:right-auto sm:-left-12 sm:-translate-y-1/2"
-						/>
-						<CarouselNext
-							class="-top-12 right-4 border border-black bg-black text-white hover:bg-black/80 hover:text-white sm:top-1/2 sm:-right-12 sm:left-auto sm:-translate-y-1/2"
-						/>
-					</div>
-				</Carousel>
+	<div class="mt-14 grid gap-4" use:reveal={REVEAL.lede}>
+		{#each rows as row, r (r)}
+			<div class="ds-marquee overflow-hidden">
+				<div
+					class="ds-marquee-track items-stretch {row.reverse ? 'ds-reverse' : ''}"
+					style="--ds-marquee-duration: {row.duration}s"
+				>
+					{#each [...row.items, ...row.items] as t, i (i)}
+						<figure
+							class="ds-card mr-4 flex w-[19rem] shrink-0 flex-col p-6 sm:w-[24rem]"
+							aria-hidden={i >= row.items.length ? 'true' : undefined}
+						>
+							<div class="flex gap-0.5" role="img" aria-label="{t.rating} out of 5 stars">
+								{#each Array(5) as _, s (s)}
+									<Star
+										class="size-4 {s < t.rating
+											? 'fill-gold-400 text-gold-400'
+											: 'fill-zinc-700 text-zinc-700'}"
+									/>
+								{/each}
+							</div>
+							<p class="mt-4 font-semibold text-white">{t.headline}</p>
+							<blockquote class="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">
+								{t.text}
+							</blockquote>
+							<figcaption class="mt-5 flex items-center gap-3">
+								<span class="ds-chip !h-9 !w-9 !rounded-full text-sm font-bold">{t.name[0]}</span>
+								<span class="text-sm">
+									<span class="block font-semibold text-white">{t.name}</span>
+									<span class="text-zinc-500">{t.date}</span>
+								</span>
+							</figcaption>
+						</figure>
+					{/each}
+				</div>
 			</div>
-		</div>
-
-		<div class="mt-12 text-center">
-			<a
-				href="/contact"
-				class="inline-flex items-center justify-center gap-2 rounded-full bg-black px-8 py-3 text-base font-semibold text-white transition-all hover:bg-gray-800"
-			>
-				Get Your Free Quote
-				<ArrowRight class="h-5 w-5" />
-			</a>
-		</div>
+		{/each}
 	</div>
 </section>

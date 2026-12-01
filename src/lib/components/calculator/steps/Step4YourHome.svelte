@@ -84,17 +84,17 @@
 							error = '';
 						}}
 						class={cn(
-							'flex items-center gap-4 rounded-xl border-2 p-3.5 text-left transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+							'flex items-center gap-4 rounded-inner border-2 p-3.5 text-left transition-all hover:bg-white/8',
 							quizState.inputs.occupancyProfile === option.value
-								? 'border-[#FFC640] bg-zinc-800'
-								: 'border-zinc-700 bg-zinc-900/50'
+								? 'border-gold-400 bg-gold-400/10'
+								: 'border-transparent bg-white/5'
 						)}
 					>
 						<div
 							class={cn(
 								'flex size-10 flex-shrink-0 items-center justify-center rounded-full transition-colors',
 								quizState.inputs.occupancyProfile === option.value
-									? 'bg-[#FFC640] text-zinc-900'
+									? 'bg-gold-gradient text-zinc-900'
 									: 'bg-zinc-800 text-zinc-400'
 							)}
 						>
@@ -120,10 +120,10 @@
 							error = '';
 						}}
 						class={cn(
-							'rounded-xl border-2 py-3 text-center text-sm font-semibold transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+							'rounded-inner border-2 py-3 text-center text-sm font-semibold transition-all hover:bg-white/8',
 							quizState.inputs.householdSize === option.value
-								? 'border-[#FFC640] bg-zinc-800 text-white'
-								: 'border-zinc-700 bg-zinc-900/50 text-zinc-400'
+								? 'border-gold-400 bg-gold-400/10 text-white'
+								: 'border-transparent bg-white/5 text-zinc-400'
 						)}
 					>
 						{option.label}
@@ -143,17 +143,17 @@
 							error = '';
 						}}
 						class={cn(
-							'flex items-center gap-3 rounded-xl border-2 p-3.5 text-left transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+							'flex items-center gap-3 rounded-inner border-2 p-3.5 text-left transition-all hover:bg-white/8',
 							quizState.inputs.homeSize === option.value
-								? 'border-[#FFC640] bg-zinc-800'
-								: 'border-zinc-700 bg-zinc-900/50'
+								? 'border-gold-400 bg-gold-400/10'
+								: 'border-transparent bg-white/5'
 						)}
 					>
 						<div
 							class={cn(
-								'flex size-9 flex-shrink-0 items-center justify-center rounded-lg transition-colors',
+								'flex size-9 flex-shrink-0 items-center justify-center rounded-inner transition-colors',
 								quizState.inputs.homeSize === option.value
-									? 'bg-[#FFC640] text-zinc-900'
+									? 'bg-gold-gradient text-zinc-900'
 									: 'bg-zinc-800 text-zinc-400'
 							)}
 						>
@@ -174,8 +174,7 @@
 
 		<button
 			onclick={handleContinue}
-			class="w-full rounded-xl py-3.5 text-base font-semibold text-zinc-900 transition-opacity hover:opacity-90"
-			style="background-color: #FFC640;"
+			class="ds-btn ds-btn-gold ds-btn-lg w-full"
 		>
 			Continue
 		</button>

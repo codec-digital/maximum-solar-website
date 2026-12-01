@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="card"
 	class={cn(
-		'text-card-foreground flex flex-col gap-6 rounded-xl border-none bg-none py-6 shadow-none',
+		'text-card-foreground flex flex-col gap-6 rounded-card border-none bg-none py-6 shadow-none',
 		className
 	)}
 	{...restProps}

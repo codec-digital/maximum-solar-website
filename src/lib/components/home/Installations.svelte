@@ -1,190 +1,140 @@
-<script>
+<script lang="ts">
 	import { slide } from 'svelte/transition';
 	import { ChevronDown } from '@lucide/svelte';
+	import { reveal, stagger } from '$lib/design-system/reveal';
 
-	let showAll = false;
+	import i1 from '$lib/assets/images/installations/installation1.jpeg?enhanced';
+	import i2 from '$lib/assets/images/installations/installation2.jpeg?enhanced';
+	import i3 from '$lib/assets/images/installations/installation3.jpeg?enhanced';
+	import i4 from '$lib/assets/images/installations/installation4.jpeg?enhanced';
+	import i5 from '$lib/assets/images/installations/installation5.jpeg?enhanced';
+	import i6 from '$lib/assets/images/installations/installation6.jpeg?enhanced';
+	import i7 from '$lib/assets/images/installations/installation7.jpeg?enhanced';
+	import i8 from '$lib/assets/images/installations/installation8.jpeg?enhanced';
+	import i9 from '$lib/assets/images/installations/installation9.jpeg?enhanced';
+	import i10 from '$lib/assets/images/installations/installation10.jpeg?enhanced';
+	import i11 from '$lib/assets/images/installations/installation11.jpeg?enhanced';
+	import i12 from '$lib/assets/images/installations/installation12.jpeg?enhanced';
+
+	import tindo from '$lib/assets/images/logos/tindo.png?enhanced';
+	import trina from '$lib/assets/images/logos/trina.png?enhanced';
+	import fronius from '$lib/assets/images/logos/fronius.jpg?enhanced';
+	import sungrow from '$lib/assets/images/logos/sungrow.jpg?enhanced';
+	import powerwall from '$lib/assets/images/logos/powerwall.png?enhanced';
+	import sma from '$lib/assets/images/logos/sma.png?enhanced';
+	import approvedSeller from '$lib/assets/images/logos/approved-seller.jpg?enhanced';
+	import cec from '$lib/assets/images/logos/CEC.jpg?enhanced';
+	import sec from '$lib/assets/images/logos/SEC-member.png?enhanced';
+
+	const featured = [i1, i2, i3, i4, i5];
+	const rest = [i6, i7, i8, i9, i10, i11, i12];
+	const brands = [
+		{ src: tindo, alt: 'Tindo Solar' },
+		{ src: trina, alt: 'Trina Solar' },
+		{ src: fronius, alt: 'Fronius' },
+		{ src: sungrow, alt: 'Sungrow' },
+		{ src: powerwall, alt: 'Tesla Powerwall' },
+		{ src: sma, alt: 'SMA' }
+	];
+	const accreditations = [
+		{ src: approvedSeller, alt: 'Clean Energy Council Approved Seller' },
+		{ src: cec, alt: 'Clean Energy Council Member' },
+		{ src: sec, alt: 'Smart Energy Council Essential Member' }
+	];
+
+	let showAll = $state(false);
 </script>
 
-<!-- LOGO CLOUDS -->
-<div class="bg-white pt-12 sm:py-32">
-	<div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
-		<div
-			class="mx-auto grid max-w-lg grid-cols-2 items-center gap-x-8 gap-y-12 sm:max-w-xl sm:grid-cols-4 sm:gap-x-10 sm:gap-y-14 lg:mx-0 lg:max-w-none lg:grid-cols-6"
-		>
-			<enhanced:img
-				class="col-span-2 max-h-24 w-full object-contain lg:col-span-1"
-				src="/src/lib/assets/images/logos/sungrow.jpg"
-				alt="Sungrow"
-				width="158"
-				height="48"
-			/>
-			<enhanced:img
-				class="col-span-2 max-h-24 w-full object-contain lg:col-span-1"
-				src="/src/lib/assets/images/logos/fronius.jpg"
-				alt="Fronius"
-				width="158"
-				height="48"
-			/>
-			<enhanced:img
-				class="col-span-2 max-h-24 w-full object-contain lg:col-span-1"
-				src="/src/lib/assets/images/logos/tindo.png"
-				alt="Tindo"
-				width="158"
-				height="48"
-			/>
-			<enhanced:img
-				class="col-span-2 max-h-24 w-full object-contain sm:col-start-2 lg:col-span-1"
-				src="/src/lib/assets/images/logos/trina.png"
-				alt="Trina Solar"
-				width="158"
-				height="48"
-			/>
-			<enhanced:img
-				class="col-span-2 col-start-2 max-h-24 w-full object-contain sm:col-start-auto lg:col-span-1"
-				src="/src/lib/assets/images/logos/powerwall.png"
-				alt="Powerwall certified"
-				width="158"
-				height="48"
-			/>
-			<enhanced:img
-				class="col-span-2 col-start-2 max-h-24 w-full object-contain sm:col-start-auto lg:col-span-1"
-				src="/src/lib/assets/images/logos/sma.png"
-				alt="SMA"
-				width="158"
-				height="48"
-			/>
-		</div>
-	</div>
-</div>
-
-<!-- GALLERY -->
-<div id="about" class="mx-auto">
-	<div class="relative isolate overflow-hidden px-6 py-20 text-center sm:px-16">
-		<h2 class="font-heading mt-6 text-4xl text-balance sm:text-7xl">Our Installations</h2>
-		<p class="font-heading mx-auto mt-6 max-w-2xl text-2xl/8 text-pretty">
-			Below are a few of our installations across Tasmania
-		</p>
-		<div class="mx-auto mt-20 grid max-w-screen-2xl grid-cols-2 gap-6 lg:grid-cols-3">
-			<enhanced:img
-				class="h-full w-full object-cover"
-				src="/src/lib/assets/images/installations/installation1.jpeg"
-				alt="Installation 1"
-				width="400"
-				height="300"
-			/>
-			<enhanced:img
-				class="h-full w-full object-cover"
-				src="/src/lib/assets/images/installations/installation2.jpeg"
-				alt="Installation 2"
-				width="400"
-				height="300"
-			/>
-			<enhanced:img
-				class="h-full w-full object-cover"
-				src="/src/lib/assets/images/installations/installation3.jpeg"
-				alt="Installation 3"
-				width="400"
-				height="300"
-			/>
-			<enhanced:img
-				class="h-full w-full object-cover"
-				src="/src/lib/assets/images/installations/installation4.jpeg"
-				alt="Installation 4"
-				width="400"
-				height="300"
-			/>
-			<enhanced:img
-				class="h-full w-full object-cover"
-				src="/src/lib/assets/images/installations/installation5.jpeg"
-				alt="Installation 5"
-				width="400"
-				height="300"
-			/>
-			<enhanced:img
-				class="h-full w-full object-cover"
-				src="/src/lib/assets/images/installations/installation6.jpeg"
-				alt="Installation 6"
-				width="400"
-				height="300"
-			/>
-		</div>
-		{#if showAll}
-			<div
-				transition:slide={{ duration: 500 }}
-				class="mx-auto mt-6 grid max-w-screen-2xl grid-cols-2 gap-6 lg:grid-cols-3"
-			>
-				<enhanced:img
-					class="h-full w-full object-cover"
-					src="/src/lib/assets/images/installations/installation7.jpeg"
-					alt="Installation 7"
-					width="400"
-					height="300"
-				/>
-				<enhanced:img
-					class="h-full w-full object-cover"
-					src="/src/lib/assets/images/installations/installation8.jpeg"
-					alt="Installation 8"
-					width="400"
-					height="300"
-				/>
-				<enhanced:img
-					class="h-full w-full object-cover"
-					src="/src/lib/assets/images/installations/installation9.jpeg"
-					alt="Installation 9"
-					width="400"
-					height="300"
-				/>
-				<enhanced:img
-					class="h-full w-full object-cover"
-					src="/src/lib/assets/images/installations/installation10.jpeg"
-					alt="Installation 10"
-					width="400"
-					height="300"
-				/>
-				<enhanced:img
-					class="h-full w-full object-cover"
-					src="/src/lib/assets/images/installations/installation11.jpeg"
-					alt="Installation 11"
-					width="400"
-					height="300"
-				/>
-				<enhanced:img
-					class="h-full w-full object-cover"
-					src="/src/lib/assets/images/installations/installation12.jpeg"
-					alt="Installation 12"
-					width="400"
-					height="300"
-				/>
+<div class="px-2 sm:px-3">
+	<section class="ds-light px-4 py-20 sm:px-8 sm:py-28">
+		<div class="mx-auto max-w-7xl lg:px-4">
+			<div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" use:reveal>
+				<div class="max-w-2xl">
+					<p class="ds-eyebrow ds-eyebrow-dark">Our work</p>
+					<h2 class="ds-h2 mt-5">Our installations</h2>
+				</div>
+				<button
+					type="button"
+					onclick={() => (showAll = !showAll)}
+					aria-expanded={showAll}
+					aria-controls="all-installations"
+					class="ds-btn ds-btn-ink self-start lg:self-auto"
+				>
+					{showAll ? 'Show fewer' : 'View all installations'}
+					<ChevronDown class="size-4 transition-transform duration-300 {showAll ? 'rotate-180' : ''}" />
+				</button>
 			</div>
-		{/if}
-		<div class="mt-12 text-center">
-			<button
-				type="button"
-				on:click={() => (showAll = !showAll)}
-				class="inline-flex items-center justify-center gap-2 rounded-full bg-black px-8 py-3 text-base font-semibold text-white transition-all hover:bg-gray-800"
+
+			<div
+				class="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] lg:grid-cols-4 lg:gap-4"
 			>
-				{showAll ? 'Show less' : 'Show more'}
-				<ChevronDown class="h-5 w-5 transition-transform {showAll ? 'rotate-180' : ''}" />
-			</button>
+				{#each featured as src, i (i)}
+					<div
+						class="group overflow-hidden rounded-card {i === 0 ? 'col-span-2 row-span-2' : ''}"
+						use:reveal={stagger(i)}
+					>
+						<enhanced:img
+							{src}
+							alt="Solar installation {i + 1}"
+							sizes={i === 0 ? '(min-width: 1024px) 640px, 100vw' : '(min-width: 1024px) 320px, 50vw'}
+							class="ds-zoom h-full w-full object-cover"
+							loading="lazy"
+						/>
+					</div>
+				{/each}
+			</div>
+
+			{#if showAll}
+				<div
+					id="all-installations"
+					transition:slide={{ duration: 450 }}
+					class="grid auto-rows-[11rem] grid-cols-2 gap-3 pt-3 sm:auto-rows-[14rem] lg:grid-cols-4 lg:gap-4 lg:pt-4"
+				>
+					{#each rest as src, i (i)}
+						<!-- 7 photos: one large, four small, two wide, so every row fills -->
+						<div
+							class="group overflow-hidden rounded-card {i === 0
+								? 'col-span-2 row-span-2'
+								: i >= 5
+									? 'col-span-2'
+									: ''}"
+						>
+							<enhanced:img
+								{src}
+								alt="Solar installation {i + 6}"
+								sizes="(min-width: 1024px) 320px, 50vw"
+								class="ds-zoom h-full w-full object-cover"
+							/>
+						</div>
+					{/each}
+				</div>
+			{/if}
+
+			<div class="mt-16 border-t border-black/10 pt-10">
+				<p class="text-center text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase">
+					Tier 1 brands we install
+				</p>
+				<div class="mt-8 grid grid-cols-3 items-center gap-x-8 gap-y-6 sm:grid-cols-6">
+					{#each brands as b (b.alt)}
+						<enhanced:img
+							src={b.src}
+							alt={b.alt}
+							sizes="160px"
+							class="mx-auto max-h-12 w-auto object-contain opacity-70 mix-blend-multiply grayscale transition hover:opacity-100 hover:grayscale-0"
+						/>
+					{/each}
+				</div>
+				<div class="mt-12 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+					{#each accreditations as a (a.alt)}
+						<enhanced:img
+							src={a.src}
+							alt={a.alt}
+							sizes="160px"
+							class="h-20 w-auto mix-blend-multiply sm:h-24"
+						/>
+					{/each}
+				</div>
+			</div>
 		</div>
-		<div
-			class="mx-auto mt-12 flex max-w-5xl flex-col items-center justify-center gap-8 lg:mt-24 lg:flex-row"
-		>
-			<enhanced:img
-				class="h-32 w-auto lg:h-48"
-				src="/src/lib/assets/images/logos/approved-seller.jpg"
-				alt="Clean Energy Council"
-			/>
-			<enhanced:img
-				class="h-32 w-auto lg:h-48"
-				src="/src/lib/assets/images/logos/CEC.jpg"
-				alt="Clean Energy Council"
-			/>
-			<enhanced:img
-				class="h-32 w-auto lg:h-48"
-				src="/src/lib/assets/images/logos/SEC-member.png"
-				alt="Smart Energy Council"
-			/>
-		</div>
-	</div>
+	</section>
 </div>

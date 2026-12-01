@@ -46,7 +46,7 @@
 	}
 
 	const inputBase =
-		'w-full rounded-xl border-2 border-zinc-700 bg-zinc-800 px-4 py-3 text-base text-white outline-none transition-all placeholder:text-zinc-500 focus:border-[#FFC640]';
+		'w-full rounded-full border-2 border-transparent bg-ink-800 px-5 py-3 text-base text-white outline-none transition-all placeholder:text-zinc-500 focus:border-gold-400';
 	const inputError = 'border-red-500';
 </script>
 
@@ -126,14 +126,14 @@
 				<input
 					type="checkbox"
 					bind:checked={emailOptIn}
-					class="size-5 cursor-pointer rounded border-zinc-600 bg-zinc-800 accent-[#FFC640]"
+					class="size-5 cursor-pointer rounded border-zinc-600 bg-zinc-800 accent-gold-400"
 				/>
 			</div>
 			<span class="text-sm text-zinc-400">Email me a copy of my results</span>
 		</label>
 
 		{#if submitError}
-			<div class="rounded-xl border border-red-900 bg-red-950/50 p-4 text-sm text-red-400">
+			<div class="rounded-inner border border-red-900 bg-red-950/50 p-4 text-sm text-red-400">
 				{submitError}
 			</div>
 		{/if}
@@ -141,8 +141,7 @@
 		<button
 			type="submit"
 			disabled={submitting}
-			class="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-base font-semibold text-zinc-900 transition-opacity disabled:opacity-60"
-			style="background-color: #FFC640;"
+			class="ds-btn ds-btn-gold ds-btn-lg flex w-full items-center justify-center gap-2"
 		>
 			{#if submitting}
 				<Loader2 class="size-5 animate-spin" />

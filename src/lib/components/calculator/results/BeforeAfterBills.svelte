@@ -18,13 +18,13 @@
 	}
 </script>
 
-<div in:fade={{ duration: 300 }} class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+<div in:fade={{ duration: 300 }} class="rounded-card bg-white/4 p-6">
 	<h3 class="font-heading mb-1 text-xl font-bold text-white">Before vs After Solar</h3>
 	<p class="mb-6 text-sm text-zinc-400">Your estimated electricity bill: Year 1</p>
 
 	<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 		<!-- Now -->
-		<div class="rounded-xl bg-zinc-800 p-5">
+		<div class="rounded-inner bg-zinc-800 p-5">
 			<p class="mb-3 text-xs font-semibold tracking-widest text-zinc-500 uppercase">Now</p>
 			<div class="space-y-3">
 				<div>
@@ -41,7 +41,7 @@
 		</div>
 
 		<!-- After Solar -->
-		<div class="rounded-xl p-5" style=" outline: 2px solid #FFC640;">
+		<div class="rounded-inner p-5" style=" outline: 2px solid #FFC640;">
 			<p class="mb-3 text-xs font-semibold tracking-widest uppercase" style="color: #FFC640;">
 				After Solar
 			</p>
@@ -58,13 +58,13 @@
 		</div>
 	</div>
 
-	<div class="mt-4 rounded-xl bg-zinc-800/60 px-4 py-3 text-xs text-zinc-500">
+	<div class="mt-4 rounded-inner bg-zinc-800/60 px-4 py-3 text-xs text-zinc-500">
 		Your estimated bill includes a fixed daily supply charge of ~$1.51/day (~${result.annualSupplyCharge}/year)
 		that applies regardless of solar. This is a network access fee charged by Aurora Energy and
 		cannot be offset.
 	</div>
 
-	<div class="mt-3 flex items-start gap-3 rounded-xl bg-zinc-800 p-4">
+	<div class="mt-3 flex items-start gap-3 rounded-inner bg-zinc-800 p-4">
 		<ArrowRight class="mt-0.5 size-4 flex-shrink-0 text-zinc-400" />
 		<p class="text-sm text-zinc-300">
 			Going solar costs you approximately

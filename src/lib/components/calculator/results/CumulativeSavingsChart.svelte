@@ -30,7 +30,7 @@
 	}
 </script>
 
-<div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+<div class="rounded-card bg-white/4 p-6">
 	<div class="mb-6 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
 		<div>
 			<h3 class="font-heading text-xl font-bold text-white">25-Year Return</h3>
@@ -85,7 +85,7 @@
 						variant: 'none',
 						classes: {
 							container:
-								'bg-zinc-800 border border-zinc-700 text-white text-sm py-2 px-3 rounded-xl shadow-xl [&_.label]:text-zinc-400'
+								'bg-zinc-800 text-white text-sm py-2 px-3 rounded-inner shadow-xl [&_.label]:text-zinc-400'
 						}
 					},
 					header: { class: 'border-zinc-600' }

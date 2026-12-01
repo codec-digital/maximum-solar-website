@@ -44,8 +44,7 @@
 
 <div in:fade={{ duration: 300 }} class="py-8 text-center">
 	<div
-		class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full"
-		style="background-color: #FFC640;"
+		class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-gold-gradient text-[#1f1400]"
 	>
 		<MapPin class="size-8 text-zinc-900" />
 	</div>
@@ -59,7 +58,7 @@
 
 	{#if submitted}
 		<div
-			class="mx-auto mt-8 max-w-sm rounded-xl border border-green-800 bg-green-950/50 p-4 text-green-400"
+			class="mx-auto mt-8 max-w-sm rounded-inner border border-green-800 bg-green-950/50 p-4 text-green-400"
 		>
 			Thanks! We've noted your interest and will be in touch if we expand your way.
 		</div>
@@ -73,13 +72,13 @@
 				type="text"
 				placeholder="Your name (optional)"
 				bind:value={name}
-				class="w-full rounded-xl border-2 border-zinc-700 bg-zinc-800 px-4 py-3 text-base text-white transition-all outline-none placeholder:text-zinc-500 focus:border-[#FFC640]"
+				class="w-full rounded-full border-2 border-transparent bg-ink-800 px-5 py-3 text-base text-white transition-all outline-none placeholder:text-zinc-500 focus:border-gold-400"
 			/>
 			<input
 				type="email"
 				placeholder="Your email address"
 				bind:value={email}
-				class="w-full rounded-xl border-2 border-zinc-700 bg-zinc-800 px-4 py-3 text-base text-white transition-all outline-none placeholder:text-zinc-500 focus:border-[#FFC640] {error
+				class="w-full rounded-full border-2 border-transparent bg-ink-800 px-5 py-3 text-base text-white transition-all outline-none placeholder:text-zinc-500 focus:border-gold-400 {error
 					? 'border-red-500'
 					: ''}"
 			/>
@@ -89,8 +88,7 @@
 			<button
 				type="submit"
 				disabled={loading}
-				class="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-base font-semibold text-zinc-900 disabled:opacity-60"
-				style="background-color: #FFC640;"
+				class="ds-btn ds-btn-gold ds-btn-lg flex w-full items-center justify-center gap-2"
 			>
 				{#if loading}
 					<Loader2 class="size-5 animate-spin" />

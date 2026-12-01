@@ -45,17 +45,17 @@
 			<button
 				onclick={() => handleSelect(option.value)}
 				class={cn(
-					'flex items-center gap-4 rounded-xl border-2 p-4 text-left transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+					'flex items-center gap-4 rounded-inner border-2 p-4 text-left transition-all hover:bg-white/8',
 					quizStore.inputs.occupancyProfile === option.value
-						? 'border-[#FFC640] bg-zinc-800'
-						: 'border-zinc-700 bg-zinc-900/50'
+						? 'border-gold-400 bg-gold-400/10'
+						: 'border-transparent bg-white/5'
 				)}
 			>
 				<div
 					class={cn(
 						'flex size-11 flex-shrink-0 items-center justify-center rounded-full transition-colors',
 						quizStore.inputs.occupancyProfile === option.value
-							? 'bg-[#FFC640] text-zinc-900'
+							? 'bg-gold-gradient text-zinc-900'
 							: 'bg-zinc-800 text-zinc-400'
 					)}
 				>

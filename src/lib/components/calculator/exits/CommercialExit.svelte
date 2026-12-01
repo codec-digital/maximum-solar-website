@@ -11,8 +11,7 @@
 
 <div in:fade={{ duration: 300 }} class="py-8 text-center">
 	<div
-		class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full"
-		style="background-color: #FFC640;"
+		class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-gold-gradient text-[#1f1400]"
 	>
 		<Building2 class="size-8 text-zinc-900" />
 	</div>
@@ -27,15 +26,14 @@
 	<div class="mx-auto mt-8 flex max-w-sm flex-col gap-3">
 		<a
 			href="/commercial-solar"
-			class="flex items-center justify-center gap-2 rounded-xl py-3.5 text-base font-semibold text-zinc-900"
-			style="background-color: #FFC640;"
+			class="ds-btn ds-btn-gold ds-btn-lg flex items-center justify-center gap-2"
 		>
 			View Commercial Solar
 			<ArrowRight class="size-5" />
 		</a>
 		<a
 			href="tel:1300457542"
-			class="flex items-center justify-center gap-2 rounded-xl border-2 border-zinc-700 py-3.5 text-base font-semibold text-white transition-colors hover:border-[#FFC640]"
+			class="ds-btn ds-btn-ghost ds-btn-lg flex items-center justify-center gap-2"
 		>
 			<Phone class="size-5" />
 			Call 1300 457 542

@@ -48,14 +48,14 @@
 			<button
 				onclick={option.toggle}
 				class={cn(
-					'flex items-center gap-4 rounded-xl border-2 p-4 text-left transition-all hover:border-[#FFC640] hover:bg-zinc-800',
-					option.checked() ? 'border-[#FFC640] bg-zinc-800' : 'border-zinc-700 bg-zinc-900/50'
+					'flex items-center gap-4 rounded-inner border-2 p-4 text-left transition-all hover:bg-white/8',
+					option.checked() ? 'border-gold-400 bg-gold-400/10' : 'border-transparent bg-white/5'
 				)}
 			>
 				<div
 					class={cn(
 						'flex size-10 flex-shrink-0 items-center justify-center rounded-full transition-colors',
-						option.checked() ? 'bg-[#FFC640] text-zinc-900' : 'bg-zinc-800 text-zinc-400'
+						option.checked() ? 'bg-gold-gradient text-zinc-900' : 'bg-zinc-800 text-zinc-400'
 					)}
 				>
 					<option.icon class="size-5" />
@@ -65,7 +65,7 @@
 					<div
 						class={cn(
 							'size-5 rounded border-2 transition-colors',
-							option.checked() ? 'border-[#FFC640] bg-[#FFC640]' : 'border-zinc-600 bg-zinc-800'
+							option.checked() ? 'border-gold-400 bg-gold-gradient' : 'border-zinc-600 bg-zinc-800'
 						)}
 					>
 						{#if option.checked()}
@@ -84,9 +84,9 @@
 	</div>
 
 	<Button
+		size="lg"
 		onclick={handleContinue}
-		class="mt-6 w-full rounded-xl py-3 text-base font-semibold"
-		style="background-color: #FFC640; color: #1a1a1a;"
+		class="mt-6 w-full"
 	>
 		Continue
 	</Button>

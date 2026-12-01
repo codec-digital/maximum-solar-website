@@ -1,0 +1,616 @@
+/*
+ * Maximum Solar design system (see docs/redesign-plan.md §6).
+ *
+ * Loaded globally from app.css. Tokens are `--ds-*` custom properties on :root
+ * (app.css exposes them to Tailwind as gold-*, ink-*, paper, rounded-card, …).
+ * Component classes are `ds-` prefixed so they never collide with existing
+ * markup. `.ds` is the page wrapper for fully redesigned pages: it sets the
+ * dark ink background and body type.
+ */
+
+/*
+ * Declare Tailwind's layer order up front: this file can load before app.css, and
+ * the first declaration fixes the order. Styles sit in `components` so Tailwind
+ * utilities (hidden, absolute, w-full…) still override them.
+ */
+@layer theme, base, components, utilities;
+
+@layer components {
+:root {
+	/* ---- Brand: gold ---- */
+	--ds-gold-50: #fff8e6;
+	--ds-gold-100: #ffedc2;
+	--ds-gold-200: #ffe39a;
+	--ds-gold-300: #ffd976;
+	--ds-gold-400: #ffc640; /* brand gold, unchanged */
+	--ds-gold-500: #f2a91a;
+	--ds-gold-600: #d98e0b;
+	--ds-gold-700: #a86a06;
+
+	/* ---- Neutrals: ink (dark) + paper (light) ---- */
+	--ds-ink-950: #0a0a0b; /* page */
+	--ds-ink-900: #111113; /* raised section */
+	--ds-ink-850: #161618; /* card */
+	--ds-ink-800: #1c1c1f; /* input / nested */
+	--ds-ink-700: #2a2a2e; /* border strong */
+	--ds-ink-600: #3a3a3f;
+	--ds-paper: #f7f6f2; /* light section */
+	--ds-paper-2: #eeece6;
+
+	/* ---- Radius: four steps only ---- */
+	--ds-radius-inner: 1rem; /* 16px — things nested inside cards */
+	--ds-radius-card: 1.5rem; /* 24px — cards, images, video, menus */
+	--ds-radius-panel: 2rem; /* 32px — feature panels, light sections, CTA */
+	--ds-radius-control: 9999px; /* buttons, inputs, chips, nav */
+
+	/* ---- Gradients & depth ---- */
+	/* Gold fill for buttons. Runs across the element (never top to bottom,
+	   which reads as lighting/depth) and stays close to the brand gold. */
+	--ds-gold-gradient: linear-gradient(110deg, #ffd25a 0%, #ffc640 50%, #f5b428 100%);
+	--ds-gold-text: linear-gradient(180deg, #ffe7a8 0%, #ffc640 55%, #e49a12 100%);
+	--ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Page wrapper for redesigned (dark) pages */
+.ds {
+	font-family: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+	background: var(--ds-ink-950);
+	color: #f4f4f5;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* ================= Typography ================= */
+.ds-display,
+.ds-h1,
+.ds-h2,
+.ds-h3 {
+	font-family: 'Anton', sans-serif;
+	font-weight: 400;
+	text-wrap: balance;
+}
+.ds-display {
+	font-size: clamp(3rem, 5.5vw + 1rem, 6rem);
+	line-height: 0.95;
+	letter-spacing: 0.005em;
+}
+.ds-h1 {
+	font-size: clamp(2.5rem, 4vw + 1rem, 4.5rem);
+	line-height: 1;
+}
+.ds-h2 {
+	font-size: clamp(2rem, 2.5vw + 1.25rem, 3.25rem);
+	line-height: 1.04;
+}
+.ds-h3 {
+	font-size: clamp(1.375rem, 0.6vw + 1.2rem, 1.75rem);
+	line-height: 1.15;
+}
+.ds-lead {
+	font-size: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
+	line-height: 1.65;
+	text-wrap: pretty;
+}
+
+/* Section label: quiet tracked caps led by a short gold hairline. No pill. */
+.ds-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: rgb(255 255 255 / 0.7);
+}
+.ds-eyebrow::before {
+	content: '';
+	width: 1.5rem;
+	height: 1px;
+	flex-shrink: 0;
+	background: var(--ds-gold-400);
+}
+.ds-eyebrow-dark {
+	color: rgb(10 10 11 / 0.6);
+}
+.ds-eyebrow-dark::before {
+	background: var(--ds-gold-600);
+}
+
+.ds-text-gold {
+	color: var(--ds-gold-400);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+	.ds-text-gold {
+		background: var(--ds-gold-text);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+}
+
+/* ================= Buttons ================= */
+.ds-btn {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	height: 3rem;
+	padding: 0 1.5rem;
+	border-radius: var(--ds-radius-control);
+	font-size: 1rem;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition:
+		box-shadow 0.3s var(--ds-ease),
+		background-color 0.3s var(--ds-ease),
+		color 0.3s var(--ds-ease);
+}
+.ds-btn:focus-visible {
+	outline: 2px solid var(--ds-gold-400);
+	outline-offset: 3px;
+}
+.ds-btn[disabled],
+.ds-btn[aria-disabled='true'] {
+	opacity: 0.45;
+	pointer-events: none;
+}
+.ds-btn-sm {
+	height: 2.5rem;
+	padding: 0 1.125rem;
+	font-size: 0.875rem;
+}
+.ds-btn-lg {
+	height: 3.5rem;
+	padding: 0 2rem;
+	font-size: 1.0625rem;
+}
+.ds-btn-icon {
+	width: 3rem;
+	padding: 0;
+}
+
+/* Primary: flat gold gradient; a soft glow on hover only. */
+.ds-btn-gold {
+	color: #1f1400;
+	background: var(--ds-gold-gradient);
+}
+.ds-btn-gold:hover,
+.ds-btn-gold:focus-visible {
+	box-shadow: 0 0 28px -4px rgb(255 198 64 / 0.55);
+}
+
+/* Secondary on dark: borderless frosted pill; glow on hover only */
+.ds-btn-ghost {
+	color: #fff;
+	background: rgb(255 255 255 / 0.09);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+}
+.ds-btn-ghost:hover,
+.ds-btn-ghost:focus-visible {
+	background: rgb(255 255 255 / 0.13);
+	box-shadow: 0 0 24px -6px rgb(255 198 64 / 0.4);
+}
+
+/* On light sections */
+.ds-btn-ink {
+	color: #fff;
+	background: var(--ds-ink-950);
+}
+.ds-btn-ink:hover {
+	box-shadow: 0 0 24px -4px rgb(255 198 64 / 0.5);
+}
+
+/* Small round arrow used on cards */
+.ds-arrow {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	flex-shrink: 0;
+	border-radius: var(--ds-radius-control);
+	color: #1f1400;
+	background: var(--ds-gold-gradient);
+	transition: box-shadow 0.3s var(--ds-ease);
+}
+.group:hover .ds-arrow {
+	box-shadow: 0 0 24px -4px rgb(255 198 64 / 0.6);
+}
+
+/* ================= Surfaces ================= */
+.ds-card {
+	position: relative;
+	border-radius: var(--ds-radius-card);
+	background: var(--ds-ink-850);
+	box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.9);
+}
+.ds-card-hover {
+	transition: box-shadow 0.35s var(--ds-ease);
+}
+.ds-card-hover:hover {
+	box-shadow: 0 0 40px -12px rgb(255 198 64 / 0.3);
+}
+.ds-glass {
+	background: rgb(14 14 16 / 0.6);
+	-webkit-backdrop-filter: blur(20px) saturate(140%);
+	backdrop-filter: blur(20px) saturate(140%);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.08),
+		0 0 0 1px rgb(255 255 255 / 0.1),
+		0 20px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+/* Gradient hairline border (gold), layered on any rounded surface */
+.ds-ring-gold::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(
+		150deg,
+		rgb(255 227 154 / 0.95),
+		rgb(255 198 64 / 0.25) 35%,
+		rgb(255 198 64 / 0) 60%,
+		rgb(242 169 26 / 0.55)
+	);
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+}
+
+/* Soft gold light source, placed behind featured content */
+.ds-glow {
+	position: absolute;
+	pointer-events: none;
+	border-radius: 9999px;
+	background: radial-gradient(
+		closest-side,
+		rgb(255 198 64 / 0.35),
+		rgb(242 169 26 / 0.12) 55%,
+		transparent
+	);
+	filter: blur(20px);
+}
+
+/* Faint dot grid, fades out from the centre */
+.ds-dots {
+	background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+	background-size: 22px 22px;
+	-webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+	mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+}
+
+/* Icon tile: neutral and quiet. Gold is kept for actions, not decoration. */
+.ds-chip {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	flex-shrink: 0;
+	border-radius: 0.875rem;
+	color: #e4e4e7;
+	background: rgb(255 255 255 / 0.06);
+}
+/* Gold icon tile for content cards: same gradient as the gold buttons */
+.ds-chip-gold {
+	color: #1f1400;
+	background: var(--ds-gold-gradient);
+}
+/* Icon tile inside a link (.group): picks up the gold when its row is hovered */
+.ds-chip-hover {
+	transition:
+		color 0.2s var(--ds-ease),
+		background-color 0.2s var(--ds-ease);
+}
+.group:hover > .ds-chip-hover,
+.group:focus-visible > .ds-chip-hover {
+	color: var(--ds-gold-300);
+	background: rgb(255 198 64 / 0.1);
+}
+
+/* Light section: an inset rounded panel that sits inside the dark page */
+.ds-light {
+	color: var(--ds-ink-950);
+	background: var(--ds-paper);
+	border-radius: var(--ds-radius-panel);
+}
+
+/* ================= Long-form reading (blog posts, policies) =================
+   For Markdown/HTML bodies on a light .ds-light panel. */
+.ds-prose {
+	max-width: 46rem;
+	color: #3f3f46;
+	font-size: 1.0625rem;
+	line-height: 1.85;
+}
+.ds-prose > * + * {
+	margin-top: 1.25em;
+}
+.ds-prose h2,
+.ds-prose h3,
+.ds-prose h4 {
+	font-family: 'Anton', sans-serif;
+	font-weight: 400;
+	color: var(--ds-ink-950);
+	line-height: 1.15;
+	text-wrap: balance;
+}
+.ds-prose h2 {
+	margin-top: 2.2em;
+	font-size: clamp(1.6rem, 1vw + 1.3rem, 2.1rem);
+}
+.ds-prose h3 {
+	margin-top: 1.9em;
+	font-size: 1.45rem;
+}
+.ds-prose h4 {
+	margin-top: 1.7em;
+	font-size: 1.2rem;
+}
+.ds-prose h2 + *,
+.ds-prose h3 + *,
+.ds-prose h4 + * {
+	margin-top: 0.6em;
+}
+.ds-prose strong {
+	color: var(--ds-ink-950);
+	font-weight: 700;
+}
+.ds-prose a {
+	color: var(--ds-ink-950);
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: var(--ds-gold-500);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+.ds-prose a:hover {
+	text-decoration-color: var(--ds-ink-950);
+}
+.ds-prose .not-prose a {
+	color: inherit;
+	font-weight: inherit;
+	text-decoration: none;
+}
+.ds-prose .not-prose a.ds-btn-gold {
+	color: #1f1400;
+}
+.ds-prose ul,
+.ds-prose ol {
+	padding-left: 1.4em;
+}
+.ds-prose ul {
+	list-style: disc;
+}
+.ds-prose ol {
+	list-style: decimal;
+}
+.ds-prose li + li {
+	margin-top: 0.45em;
+}
+.ds-prose li::marker {
+	color: var(--ds-gold-600);
+}
+.ds-prose blockquote {
+	padding: 1.25rem 1.5rem;
+	border-radius: var(--ds-radius-inner);
+	background: var(--ds-paper-2);
+	color: var(--ds-ink-950);
+	font-style: italic;
+}
+.ds-prose img {
+	width: 100%;
+	border-radius: var(--ds-radius-card);
+}
+.ds-prose hr {
+	border: 0;
+	height: 1px;
+	background: rgb(0 0 0 / 0.1);
+	margin: 2.5em 0;
+}
+.ds-prose table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	border-radius: var(--ds-radius-inner);
+	background: #fff;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+.ds-prose th,
+.ds-prose td {
+	padding: 0.75rem 1rem;
+	text-align: left;
+	vertical-align: top;
+}
+.ds-prose th {
+	background: var(--ds-ink-950);
+	color: #fff;
+	font-weight: 600;
+}
+.ds-prose tr + tr td {
+	border-top: 1px solid rgb(0 0 0 / 0.06);
+}
+
+/* ================= Forms ================= */
+.ds-input {
+	display: block;
+	width: 100%;
+	height: 3rem;
+	padding: 0 1.25rem;
+	border-radius: var(--ds-radius-control);
+	font-size: 1rem;
+	color: #fff;
+	background: var(--ds-ink-800);
+	border: 0;
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+	transition: box-shadow 0.2s var(--ds-ease);
+	outline: none;
+	appearance: none;
+}
+.ds-input::placeholder {
+	color: #71717a;
+}
+.ds-input:hover {
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+.ds-input:focus {
+	box-shadow:
+		inset 0 0 0 1.5px var(--ds-gold-400),
+		0 0 0 4px rgb(255 198 64 / 0.15);
+}
+textarea.ds-input {
+	height: auto;
+	min-height: 8rem;
+	padding: 0.875rem 1.25rem;
+	border-radius: var(--ds-radius-card);
+	resize: vertical;
+}
+select.ds-input {
+	padding-right: 2.75rem;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 1.25rem center;
+}
+.ds-label {
+	display: block;
+	margin-bottom: 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: #e4e4e7;
+}
+
+/* ================= Accordion (native details) ================= */
+.ds-accordion > details {
+	border-radius: var(--ds-radius-card);
+	background: var(--ds-ink-850);
+	transition: background-color 0.25s var(--ds-ease);
+}
+.ds-accordion > details + details {
+	margin-top: 0.75rem;
+}
+.ds-accordion > details[open] {
+	background: var(--ds-ink-800);
+}
+.ds-accordion summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.25rem 1.5rem;
+	cursor: pointer;
+	list-style: none;
+	font-weight: 600;
+	font-size: 1.0625rem;
+}
+.ds-accordion summary::-webkit-details-marker {
+	display: none;
+}
+.ds-accordion summary:focus-visible {
+	outline: 2px solid var(--ds-gold-400);
+	outline-offset: -2px;
+	border-radius: var(--ds-radius-card);
+}
+.ds-accordion .ds-acc-icon {
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	flex-shrink: 0;
+	border-radius: 9999px;
+	color: #a1a1aa;
+	background: rgb(255 255 255 / 0.06);
+	transition:
+		transform 0.3s var(--ds-ease),
+		color 0.2s var(--ds-ease),
+		background-color 0.2s var(--ds-ease);
+}
+.ds-accordion summary:hover .ds-acc-icon,
+.ds-accordion details[open] .ds-acc-icon {
+	color: #fff;
+	background: rgb(255 255 255 / 0.1);
+}
+.ds-accordion details[open] .ds-acc-icon {
+	transform: rotate(45deg);
+}
+
+/* ================= Motion ================= */
+/* Blur-fade entrance (values set by reveal.ts) */
+.ds-reveal {
+	opacity: 0;
+	filter: blur(var(--ds-reveal-blur, 8px));
+	transform: translateY(var(--ds-reveal-offset, -10px));
+	transition-property: opacity, filter, transform;
+	transition-duration: var(--ds-reveal-duration, 550ms);
+	transition-timing-function: ease-out;
+	transition-delay: var(--ds-delay, 40ms);
+}
+.ds-reveal.ds-in {
+	opacity: 1;
+	filter: none;
+	transform: none;
+}
+
+.ds-zoom {
+	transition: transform 0.9s var(--ds-ease);
+}
+.group:hover .ds-zoom {
+	transform: scale(1.05);
+}
+
+.ds-marquee {
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ds-marquee-track {
+	display: flex;
+	width: max-content;
+	animation: ds-marquee var(--ds-marquee-duration, 70s) linear infinite;
+}
+.ds-marquee-track.ds-reverse {
+	animation-direction: reverse;
+}
+.ds-marquee:hover .ds-marquee-track,
+.ds-marquee:focus-within .ds-marquee-track {
+	animation-play-state: paused;
+}
+@keyframes ds-marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ds-reveal {
+		opacity: 1;
+		filter: none;
+		transform: none;
+		transition: none;
+	}
+	.ds-btn,
+	.ds-card-hover,
+	.ds-acc-icon,
+	.ds-chip-hover,
+	.ds-zoom,
+	.ds-arrow {
+		transition: none;
+	}
+	.ds-marquee {
+		overflow-x: auto;
+	}
+	.ds-marquee-track {
+		animation: none;
+	}
+}
+}

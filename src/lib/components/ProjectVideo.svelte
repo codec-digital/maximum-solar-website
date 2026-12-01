@@ -26,7 +26,7 @@
 	});
 </script>
 
-<div class="relative aspect-[9/16] w-full overflow-hidden rounded-3xl bg-gray-900 {className}">
+<div class="relative aspect-[9/16] w-full overflow-hidden rounded-card bg-zinc-900 {className}">
 	<video
 		bind:this={videoElement}
 		{src}

@@ -47,7 +47,7 @@
 	}
 
 	const inputBase =
-		'w-full rounded-xl border-2 border-zinc-700 bg-zinc-800 px-4 py-3.5 text-base text-white outline-none transition-all placeholder:text-zinc-500 focus:border-[#FFC640]';
+		'w-full rounded-full border-2 border-transparent bg-ink-800 px-5 py-3.5 text-base text-white outline-none transition-all placeholder:text-zinc-500 focus:border-gold-400';
 </script>
 
 <StepWrapper
@@ -86,10 +86,10 @@
 					<button
 						onclick={() => { period = p.value; }}
 						class={cn(
-							'rounded-xl border-2 py-2.5 text-sm font-medium transition-all',
+							'rounded-inner border-2 py-2.5 text-sm font-medium transition-all',
 							period === p.value
-								? 'border-[#FFC640] bg-zinc-800 text-white'
-								: 'border-zinc-700 bg-zinc-900/50 text-zinc-400 hover:border-zinc-600 hover:text-white'
+								? 'border-gold-400 bg-gold-400/10 text-white'
+								: 'border-transparent bg-white/5 text-zinc-400 hover:border-zinc-600 hover:text-white'
 						)}
 					>
 						{p.label}
@@ -106,10 +106,10 @@
 					<button
 						onclick={() => selectChip(chip)}
 						class={cn(
-							'rounded-xl border-2 px-3 py-2 text-center text-sm font-medium transition-all hover:border-[#FFC640] hover:bg-zinc-800',
+							'rounded-inner border-2 px-3 py-2 text-center text-sm font-medium transition-all hover:bg-white/8',
 							amountStr === String(chip.midpoint) && period === 'quarterly'
-								? 'border-[#FFC640] bg-zinc-800 text-white'
-								: 'border-zinc-700 bg-zinc-900/50 text-zinc-400'
+								? 'border-gold-400 bg-gold-400/10 text-white'
+								: 'border-transparent bg-white/5 text-zinc-400'
 						)}
 					>
 						{chip.label}
@@ -126,8 +126,7 @@
 
 		<button
 			onclick={handleContinue}
-			class="mt-2 w-full rounded-xl py-3.5 text-base font-semibold text-zinc-900 transition-opacity hover:opacity-90"
-			style="background-color: #FFC640;"
+			class="ds-btn ds-btn-gold ds-btn-lg mt-2 w-full"
 		>
 			Continue
 		</button>

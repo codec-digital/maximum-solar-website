@@ -30,7 +30,7 @@
 	]);
 </script>
 
-<div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+<div class="rounded-card bg-white/4 p-6">
 	<h3 class="mb-1 font-heading text-xl font-bold text-white">System Details</h3>
 	<p class="mb-6 text-sm text-zinc-400">Your estimated system specifications and cost breakdown</p>
 
