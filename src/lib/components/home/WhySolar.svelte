@@ -43,11 +43,16 @@
 
 	<div class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
 		{#each reasons as r, i (r.label)}
-			<div class="ds-card flex items-center gap-5 p-5 sm:p-6" use:reveal={stagger(i)}>
-				<span class="grid size-16 shrink-0 place-items-center rounded-inner bg-white/6 sm:size-20">
-					<enhanced:img src={r.icon} alt="" sizes="56px" class="h-10 w-auto opacity-90 sm:h-12" />
+			<div
+				class="ds-card flex min-w-0 flex-col items-start gap-4 p-4 sm:p-6 md:flex-row md:items-center md:gap-5"
+				use:reveal={stagger(i)}
+			>
+				<span
+					class="grid size-14 shrink-0 place-items-center rounded-inner bg-white/6 sm:size-16 md:size-20"
+				>
+					<enhanced:img src={r.icon} alt="" sizes="56px" class="h-9 w-auto opacity-90 sm:h-10 md:h-12" />
 				</span>
-				<p class="ds-h3 text-white">{r.label}</p>
+				<p class="ds-h3 min-w-0 text-white [overflow-wrap:anywhere]">{r.label}</p>
 			</div>
 		{/each}
 	</div>
